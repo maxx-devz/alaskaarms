@@ -1,0 +1,154 @@
+<section class="toggle videoGallery" data-video-gallery>
+    <h4 class="toggle-title">
+        {{lang 'products.videos.header'}}
+        <a href="#videoGallery-content" class="toggleLink is-open" data-collapsible>
+            <span class="toggleLink-text toggleLink-text--on">
+                {{lang 'products.videos.hide'}}
+            </span>
+            <span class="toggleLink-text toggleLink-text--off">
+                {{lang 'products.videos.show'}}
+            </span>
+        </a>
+    </h4>
+
+    <div class="toggle-content is-open" id="videoGallery-content">
+        <div class="videoGallery-main">
+            <iframe
+                id="player"
+                class="lazyload"
+                width="640"
+                height="390"
+                frameborder="0"
+                webkitAllowFullScreen
+                mozallowfullscreen
+                allowFullScreen
+                referrerPolicy="strict-origin-when-cross-origin"
+                src="https://www.youtube.com/embed/{{featured.id}}?rel=0&enablejsapi=1"
+                data-video-player>
+            </iframe>
+        </div>
+        <ul class="videoGallery-list test {{#if productBrand}}three-per-row{{/if}}">
+          {{#if productBrand '===' 'Ruger'}}
+                {{assignVar "product-brand" "Ruger"}}
+                <li class="videoGallery-item">
+                    <a href="#" class="video" data-video-item data-video-id="C5fVzUZutzU">
+                        <div class="video-figure">
+                            <img alt="" class="lazyload" data-sizes="auto" src="{{cdn 'img/loading.svg'}}"
+                                data-src="//i.ytimg.com/vi/C5fVzUZutzU/default.jpg" />
+                        </div>
+                        <div class="video-body">
+                            <h5 class="video-title">How Alaska Arms LLC Scope Rings and Floor Plate Transforms the Ruger M77 Hawkeye Guide Gun</h5>
+                            <p class="video-description">Upgrade your Ruger M77 Hawkeye Guide Gun with Alaska Arms LLC...</p>
+                        </div>
+                    </a>
+                </li>
+            {{/if}}
+
+            {{#inArray productCategory "Ruger Scope Rings/M77"}}
+             <li class="videoGallery-item">
+                    <a href="#" class="video" data-video-item data-video-id="qxtfGDX_8gU">
+                        <div class="video-figure">
+                            <img alt="" class="lazyload" data-sizes="auto" src="{{cdn 'img/loading.svg'}}"
+                                data-src="https://i.ytimg.com/vi/qxtfGDX_8gU/default.jpg" />
+                        </div>
+                        <div class="video-body">
+                            <h5 class="video-title">Ruger's New M77 Alaskan Bush Rifle: .35 Whelen and 9.3x62</h5>
+                            <p class="video-description">Jason Cloessner and Morris Melani to talk about an amazing new rifle - Ruger's M77 Alaskan Bush model, brought to us by Lipsey's....</p>
+                        </div>
+                    </a>
+                </li>
+
+                 <li class="videoGallery-item">
+                    <a href="#" class="video" data-video-item data-video-id="Iwi_Yrmn2bs">
+                        <div class="video-figure">
+                            <img alt="" class="lazyload" data-sizes="auto" src="{{cdn 'img/loading.svg'}}"
+                                data-src="https://i.ytimg.com/vi/Iwi_Yrmn2bs/default.jpg" />
+                        </div>
+                        <div class="video-body">
+                            <h5 class="video-title">BEST NEW BEAR GUN on the Market!</h5>
+                            <p class="video-description">.35 Whelen &amp; 9.3x62..</p>
+                        </div>
+                    </a>
+                </li>
+
+                <li class="videoGallery-item">
+                    <a href="#" class="video" data-video-item data-video-id="https://www.dropbox.com/scl/fi/flx5a89alzy8u1j5x26ww/Ruger-77-Accessories-and-Installation-with-Alaska-Arms.mp4?rlkey=hz3v9czv843jnvsp4gjq218vb&e=1&st=rhhc9ky5&raw=1">
+                        <div class="video-figure">
+                            <img alt="" class="lazyload" data-sizes="auto" src="{{cdn 'img/loading.svg'}}"
+                                data-src="https://cdn11.bigcommerce.com/s-ss0jklq92t/images/stencil/original/image-manager/dropbox-vid-thumbnail.png?t=1764745559" />
+                        </div>
+                        <div class="video-body">
+                            <h5 class="video-title">Ruger 77 Accessories and Installation with Alaska Arms</h5>
+                            <p class="video-description">Upgrade your Ruger 77 with premium Alaska Arms accessories. This video walks you through the essential add-ons and shows exactly how to install them.</p>
+                        </div>
+                    </a>
+                </li>
+            {{/inArray}}
+
+            {{#inArray productCategory "Ruger Scope Rings/Ruger Hawkeye Alaskan"}}
+             <li class="videoGallery-item">
+                    <a href="#" class="video" data-video-item data-video-id="mEc20VZULTg">
+                        <div class="video-figure">
+                            <img alt="" class="lazyload" data-sizes="auto" src="{{cdn 'img/loading.svg'}}"
+                                data-src="https://i.ytimg.com/vi/mEc20VZULTg/default.jpg" />
+                        </div>
+                        <div class="video-body">
+                            <h5 class="video-title">Lipsey's Exclusive: Ruger Alaskan Bush Rifle 9.3 X 62mm</h5>
+                            <p class="video-description">The Lipsey’s Exclusive Ruger Alaskan Bush Rifle chambered in 9.3x62mm is here — and it’s built for serious backcountry work. We sat down with Morris Melani of Alaska Arms LLC...</p>
+                        </div>
+                    </a>
+                </li>
+            {{/inArray}}
+
+            
+           <pre> {{ productCategory }} </pre>
+
+          
+        {{#each this.list}}
+            <li class="videoGallery-item {{#if @first}}first{{/if}}">
+                <a href="#" class="video {{#if @first}}is-active{{/if}}" data-video-item data-video-id="{{id}}">
+                    <div class="video-figure">
+                        <img alt="" class="lazyload" data-sizes="auto" src="{{cdn 'img/loading.svg'}}" data-src="//i.ytimg.com/vi/{{id}}/default.jpg"/>
+                    </div>
+                    <div class="video-body">
+                        <h5 class="video-title">{{title_long}}</h5>
+                        <p class="video-description">{{truncate description_short 50}}</p>
+                    </div>
+                </a>
+            </li>
+        {{/each}}
+        </ul>
+    </div>
+
+</section>
+<script>
+    document.addEventListener("DOMContentLoaded", function(){
+        let arr_of_videos = document.querySelectorAll(".videoGallery-list .videoGallery-item .video");
+        arr_of_videos.forEach(elem => {
+            elem.addEventListener("click", function(e){
+                e.preventDefault();
+                arr_of_videos.forEach(item => {
+                    item.classList.remove("is-active");
+                });
+
+                let videoId = elem.getAttribute("data-video-id");
+                this.classList.add("is-active");
+                changeVideoUrl(videoId)
+            })
+        })
+
+
+        const changeVideoUrl = (id) =>{
+            let videoUrl = "";
+            if(id.includes("dropbox")){
+                videoUrl = id;
+            }else{
+              videoUrl = `//www.youtube.com/embed/${id}?rel=0`;
+            }
+            const iFrame = document.querySelector('#videoGallery-content iframe');
+            iFrame.setAttribute("data-src", videoUrl);
+            iFrame.src = videoUrl;
+            console.log(iFrame)
+        }
+    })
+</script>

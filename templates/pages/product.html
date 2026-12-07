@@ -1,0 +1,108 @@
+---
+blog:
+    recent_posts:
+        limit: 1
+product:
+    videos:
+        limit: {{theme_settings.productpage_videos_count}}
+    reviews:
+        limit: {{theme_settings.productpage_reviews_count}}
+    related_products:
+        limit: {{theme_settings.productpage_related_products_count}}
+    similar_by_views:
+        limit: {{theme_settings.productpage_similar_by_views_count}}
+products:
+    new:
+        limit: 50
+    featured:
+        limit: 50
+    top_sellers:
+        limit: 50
+---
+
+{{inject 'productId' product.id}}
+
+{{#partial "page"}}
+    <div style="height:20px;width:100%;"></div>
+{{> components/common/breadcrumbs breadcrumbs=breadcrumbs}}
+    <!--
+    <div id="checker">
+        {{#if breadcrumbs.[1].name '===' 'Machine Services'}}
+            <h3 style="display:none;">SAMPLE THIS</h3>
+    
+            <div class="jotform-modal-wrap" style="display: none;">
+                <div class="modal-overlay modal-toggle"></div>
+                <div class="modal-wrapper modal-transition">
+                    <div class="modal-header">
+                        <button class="modal-close modal-toggle"><svg class="icon-close icon" viewBox="0 0 32 32"><use xlink:href="#icon-close"></use></svg></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="modal-content">
+                        </div>
+                    </div>
+                </div>    
+            </div>
+        {{/if}}
+    </div>
+    -->
+    <div class="container">
+
+        {{#each product.shipping_messages}}
+            {{> components/common/alert/alert-info message}}
+        {{/each}}
+
+        <div class="page-info" id="productInnerPage">
+            {{> aoc-custom/components/products/product-view}}
+
+            {{{region name="product_below_content"}}}
+        </div>
+
+    </div>
+
+    <div class="page-full-info">
+        <div class="container">
+
+            {{#if product.description}}
+                {{> aoc-custom/components/products/description}}
+            {{/if}}
+
+            {{!--
+            {{#if product.videos.list.length}}
+                {{> components/products/videos product.videos productBrand=product.brand.name}}
+            {{/if}}
+            -- }}
+            {{!-- 
+            {{#all settings.show_product_reviews theme_settings.show_product_reviews (if theme_settings.show_product_details_tabs '!==' true)}}
+                {{> components/products/reviews reviews=product.reviews product=product urls=urls}}
+            {{/all}}
+            --}}
+
+            {{> aoc-custom/components/products/reviews reviews=product.reviews product=product urls=urls}}
+
+            {{#if product.related_products}}
+                {{> aoc-custom/components/products/related-products products=product.related_products}}
+            {{/if}}
+
+            {{#if products.top_sellers}}
+                {{> aoc-custom/components/products/top-seller products=products.top_sellers}}
+            {{/if}}
+        </div>
+    </div>
+
+    {{> aoc-custom/components/common/features}}
+
+    {{> components/products/schema}}
+    
+{{/partial}}
+{{> layout/product-base}}
+<script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+<script>
+        $('.product-list').each(function(){
+            $(this).click(function() {
+
+                $(this).toggleClass("is-close");
+                var content = $(this).next().addClass('is-close');
+                content.slideToggle('fast');
+            });
+        });
+</script>

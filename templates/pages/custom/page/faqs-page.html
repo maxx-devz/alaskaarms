@@ -1,0 +1,208 @@
+---
+blog:
+    recent_posts:
+        limit: 1
+products:
+    new:
+        limit: 50
+    featured:
+        limit: 50
+    top_sellers:
+        limit: 50
+---
+
+{{#partial "page"}}
+<style>
+@media screen and (min-width: 1001px){
+    .grid-below-carousel {
+        max-width: 90.28571rem;
+    }
+}
+</style>
+{{!--
+<div class="innerpage-banner">
+    <div class="innerpage-title">
+        <h1 class="page-heading">Frequently Asked Question</h1>
+    </div>
+</div>
+--}}
+{{> components/common/custom-breadcrumbs breadcrumbs=breadcrumbs}}
+
+<section class="page">
+    {{#if settings.request.absolute_path '!==' '/pages/about-us' }}
+        {{#unless theme_settings.hide_page_heading }}
+            <!-- <h1 class="page-heading">{{ page.title }}</h1> -->
+        {{/unless}}
+    {{/if}}
+
+    {{#if page.sub_pages}}
+    <nav class="navBar navBar--sub">
+        <ul class="navBar-section account-navigation">
+        {{#each page.sub_pages}}
+            <li class="navBar-item"><a class="navBar-action" href="{{url}}">{{title}}</a></li>
+        {{/each}}
+        </ul>
+    </nav>
+    {{/if}}
+
+    {{{region name="page_builder_content"}}}
+
+    <div class="page-content page-content--centered">
+        <div class="custom-accordion">
+            <div class="accordion-title">
+              <h4 class="faqs-title">What height rings do I need for my CZ550, BRNO ZG47 and 21H or 600 series?</h4>
+              <img class="lazyload" data-src="https://store-ss0jklq92t.mybigcommerce.com/content/homepage/chevron-down-solid.svg" alt="chevron down 0" height="24px" width="24px">
+            </div>
+            <div class="accordion-content">
+              <p class="faqs-desc">For 1 inch scopes with 42MM objective lenses Order CZ41LCZ41L and for scopes with 50MM objective lenses Order CZ51LCZ51L.</p>
+              <p class="faqs-desc"><span>Note:</span>The CZ31LCZ31L Rings can be used only with gunsmith bases.</p>
+              <p class="faqs-desc">For 30MM scopes the CZ330LCZ330L Rings can only be used if the stem of the bolt handle is slightly modified.  If the bolt handle is not to be modified use CZ430LCZ430L for 42MM objective lenses and CZ530LCZ530L Rings for 50MM objective lenses.</p>
+            </div>
+        </div>
+        <div class="custom-accordion">
+            <div class="accordion-title">
+              <h4 class="faqs-title">What are the dovetail dimensions for the custom bases for CZ Rings?</h4>
+              <img class="lazyload" data-src="https://store-ss0jklq92t.mybigcommerce.com/content/homepage/chevron-down-solid.svg" alt="chevron down 0" height="24px" width="24px">
+            </div>
+            <div class="accordion-content">
+              <p class="faqs-desc">A drawing can be downloaded from our web site <a href="https://alaskaarmsllc.com/">www.Alaskaarmsllc.com</a></p>
+            </div>
+        </div>
+        <div class="custom-accordion">
+            <div class="accordion-title">
+              <h4 class="faqs-title">What size rings do I need for my Ruger?</h4>
+              <img class="lazyload" data-src="https://store-ss0jklq92t.mybigcommerce.com/content/homepage/chevron-down-solid.svg" alt="chevron down 0" height="24px" width="24px">
+            </div>
+            <div class="accordion-content">
+              <p class="faqs-desc">Click on the Ruger ring selection chart link located on our homepage. You need to know three things in order to select the appropriate scope ring set: the Ruger firearm model; the scope tube diameter; and; the scope objective lens diameter. For all Ruger ring applications refer to the Ruger ring chart. Alaska Arms LLC Quick detachable rings are manufactured in the same heights that are offered by Ruger.</p>
+            </div>
+        </div>
+        <div class="custom-accordion">
+            <div class="accordion-title">
+              <h4 class="faqs-title">If the Ruger factory rings that came with my gun are the correct height for my scope, how do I order the same height from you?</h4>
+              <img class="lazyload" data-src="https://store-ss0jklq92t.mybigcommerce.com/content/homepage/chevron-down-solid.svg" alt="chevron down 0" height="24px" width="24px">
+            </div>
+            <div class="accordion-content">
+              <p class="faqs-desc">Look on the face of your Ruger rings for the ring #. This will be a single digit and will be a 3,4,5 or 6 for 1” rings or 4,5 or 6 for 30MM rings. Be sure to check the number on each ring as the Group 2 Ruger firearms use different height rings for the front and rear ring.</p>
+            </div>
+        </div>
+        <div class="custom-accordion">
+            <div class="accordion-title">
+              <h4 class="faqs-title">I see I can order your Ruger rings with the levers on the left or right side of the rings. What do I need to know to make this decision?</h4>
+              <img class="lazyload" data-src="https://store-ss0jklq92t.mybigcommerce.com/content/homepage/chevron-down-solid.svg" alt="chevron down 0" height="24px" width="24px">
+            </div>
+            <div class="accordion-content">
+              <p class="faqs-desc">Typically, a right-handed rifle shooter wants the rings on the left hand side and a left-handed rifle shooter wants the rings on the right hand side. This places the levers away from the loading and ejection port. For single shots it is up to the shooter. Handgun hunters prefer the levers away from their body when the gun is holstered.</p>
+            </div>
+        </div>
+        <div class="custom-accordion">
+            <div class="accordion-title">
+              <h4 class="faqs-title">I ordered the wrong rings. What do I do now?</h4>
+              <img class="lazyload" data-src="https://store-ss0jklq92t.mybigcommerce.com/content/homepage/chevron-down-solid.svg" alt="chevron down 0" height="24px" width="24px">
+            </div>
+            <div class="accordion-content">
+              <p class="faqs-desc">The ring set may be returned for exchange. You will need to pay shipping both ways and return all original material supplied with the ring set. Please note we only accept rings for return that have not been installed on a firearm. Returns are not accepted for exchange unless you supply the make and model of your firearm along with the diameter of your scope (1 inch or 30MM) and diameter of the objective lens. This will ensure that the mistake will not be repeated.</p>
+            </div>
+        </div>
+        <div class="custom-accordion">
+            <div class="accordion-title">
+              <h4 class="faqs-title">Do I need to use the friction paper that came with my scope rings?</h4>
+              <img class="lazyload" data-src="https://store-ss0jklq92t.mybigcommerce.com/content/homepage/chevron-down-solid.svg" alt="chevron down 0" height="24px" width="24px">
+            </div>
+            <div class="accordion-content">
+              <p class="faqs-desc">Yes. It protects the scope tube and prevents your scope from slipping in the rings under heavy recoil.</p>
+            </div>
+        </div>
+        <div class="custom-accordion">
+            <div class="accordion-title">
+              <h4 class="faqs-title">I improperly installed the screws in my scope ring set and striped out the screw heads. What do I do now?</h4>
+              <img class="lazyload" data-src="https://store-ss0jklq92t.mybigcommerce.com/content/homepage/chevron-down-solid.svg" alt="chevron down 0" height="24px" width="24px">
+            </div>
+            <div class="accordion-content">
+              <p class="faqs-desc">Send your scope to Alaska Arms, LLC and for a $50.00 fee plus $20.00 return shipping we will remove and replace striped out screws. Obtain the correct tools to properly install your scope.</p>
+            </div>
+        </div>
+        <div class="custom-accordion">
+            <div class="accordion-title">
+              <h4 class="faqs-title">I improperly installed the screws in my rings and damaged the heads. I was able to remove the screws. Where do I get more?</h4>
+              <img class="lazyload" data-src="https://store-ss0jklq92t.mybigcommerce.com/content/homepage/chevron-down-solid.svg" alt="chevron down 0" height="24px" width="24px">
+            </div>
+            <div class="accordion-content">
+              <p class="faqs-desc">We sell replacement screw packs. Select the appropriate pack from the “Ring Set Spare Parts” and correctly install the replacement screws.</p>
+            </div>
+        </div>
+        <div class="custom-accordion">
+            <div class="accordion-title">
+              <h4 class="faqs-title">Do you have any videos of your products being used?</h4>
+              <img class="lazyload" data-src="https://store-ss0jklq92t.mybigcommerce.com/content/homepage/chevron-down-solid.svg" alt="chevron down 0" height="24px" width="24px">
+            </div>
+            <div class="accordion-content">
+              <p class="faqs-desc">Click on the YouTube video links to view product packagaing, product installation and ring set shooting videos.</p>
+            </div>
+        </div>
+        <div class="custom-accordion">
+            <div class="accordion-title">
+              <h4 class="faqs-title">How do I contact Alaska Arms LLC?</h4>
+              <img class="lazyload" data-src="https://store-ss0jklq92t.mybigcommerce.com/content/homepage/chevron-down-solid.svg" alt="chevron down 0" height="24px" width="24px">
+            </div>
+            <div class="accordion-content">
+              <p class="faqs-desc">click on the <a href="https://alaskaarmsllc.com/pages/contact-us">Contact Us</a> link.</p>
+            </div>
+        </div>
+        <div class="custom-accordion">
+            <div class="accordion-title">
+              <h4 class="faqs-title">Can you recommend Rings for me?</h4>
+              <img class="lazyload" data-src="https://store-ss0jklq92t.mybigcommerce.com/content/homepage/chevron-down-solid.svg" alt="chevron down 0" height="24px" width="24px">
+            </div>
+            <div class="accordion-content">
+              <p class="faqs-desc">Yes. You will need to supply the make and model of your firearm, specify whether it is a right hand or a left hand action, the scope tube diameter (1 inch or 30mm) and the objective lens diameter of your scope. Enter this info in the Contact Us page (Contact Us link).</p>
+            </div>
+        </div>
+        <div class="custom-accordion">
+            <div class="accordion-title">
+              <h4 class="faqs-title">Can I install your quick detachable scope ring set myself or will I need to have them professionally installed?</h4>
+              <img class="lazyload" data-src="https://store-ss0jklq92t.mybigcommerce.com/content/homepage/chevron-down-solid.svg" alt="chevron down 0" height="24px" width="24px">
+            </div>
+            <div class="accordion-content">
+              <p class="faqs-desc">Review our installation videos and determine if you have the proper tools and skills to perform the installation. If not, seek the services of a competent gunsmith.</p>
+            </div>
+        </div>
+        <div class="custom-accordion last">
+            <div class="accordion-title">
+              <h4 class="faqs-title">I had my gunsmith install one of your triggers. How do I know if the trigger was properly installed and adjusted?</h4>
+              <img class="lazyload" data-src="https://store-ss0jklq92t.mybigcommerce.com/content/homepage/chevron-down-solid.svg" alt="chevron down 0" height="24px" width="24px">
+            </div>
+            <div class="accordion-content">
+              <p class="faqs-desc">Review our trigger installation and adjustment videos and verify visually as well as mechanically that your trigger is functioning safely.</p>
+            </div>
+        </div>
+    </div>
+    <div class="body-bg-color">
+      <div class="aboutus-contactus">
+          <h2>CONTACT US</h2>
+          <p>Customers can feel totally comfortable depending on the team at Alaska Arms LLC. Our business website features glowing comments from people who have purchased from our company before. Whether you're looking to buy excellent gunsmith parts, Ruger scope rings, Ruger gun parts or anything else, we're able to help you out. Call or email us at Alaska Arms LLC if you need more information. You can also send us a fax at 866-583-6319</p>
+          <div class="flex-buttons">
+              <a href="/pages/contact-us/">Send Message</a>
+              <a href="tel:9078418924">Call Us: 907-841-8924</a>
+          </div>
+      </div>
+  </div>
+</section>
+
+{{/partial}}
+
+  <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+  <script>
+      $(document).ready(function() {
+        $('.accordion-title').each(function(){
+            $(this).click(function() {
+                // $('.accordion-title').removeClass("accordion-active");
+                $(this).toggleClass("accordion-active");
+                var content = $(this).next('.accordion-content');
+                content.slideToggle('fast');
+            });
+        });
+      });
+  </script>
+  
+{{> layout/base}}

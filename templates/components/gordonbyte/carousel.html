@@ -1,0 +1,64 @@
+<section class="heroCarousel clip-arrows {{#unless ../theme_settings.homepage_stretch_carousel_images}}gbstretch{{/unless}}"
+    data-slick='{
+        "arrows": {{arrows}},
+        "mobileFirst": true,
+        "slidesToShow": 1,
+        "slidesToScroll": 1,
+        "autoplay": true,
+        "autoplaySpeed": {{carousel.swap_frequency}},
+        "slide": "[data-hero-slide]",
+        "adaptiveHeight": true
+    }'
+>
+    {{#each carousel.slides}}
+    {{#if button_text}}
+    <div data-hero-slide="{{@index}}">
+    {{else}}
+    <a href="{{url}}" data-hero-slide="{{@index}}" aria-label="{{#if this.alt_text.length '!=' 0}}{{this.alt_text}}{{else}}{{lang 'carousel.slide_number' slide_number=(add @index 1)}}{{/if}}">
+    {{/if}}
+    <div class="heroCarousel-slide {{#if ../theme_settings.homepage_stretch_carousel_images}}stretch{{/if}} {{#if @first}}heroCarousel-slide--first{{/if}}">
+        <div class="heroCarousel-image-wrapper">
+        {{#if @first}}
+            {{> components/common/responsive-img
+                image=stencil_image
+                class="heroCarousel-image"
+                fallback_size='1280w'
+                lazyload='disabled'
+                otherAttributes='fetchpriority="high" decoding="async"'
+            }}
+        {{else}}
+            {{> components/common/responsive-img
+                image=stencil_image
+                class="heroCarousel-image"
+                fallback_size='1280w'
+                lazyload='lazyload'
+            }}
+        {{/if}}
+        </div>
+
+        {{#if heading}}
+            {{> components/gordonbyte/carousel-content show_background=true theme_settings=../theme_settings}}
+        {{else}}
+            {{#if text}}
+                {{> components/gordonbyte/carousel-content show_background=true theme_settings=../theme_settings}}
+            {{else}}
+                {{#if button_text}}
+                    {{> components/gordonbyte/carousel-content show_background=false theme_settings=../theme_settings}}
+                {{/if}}
+            {{/if}}
+
+        {{/if}}
+    </div>
+    {{#if button_text}}
+    </div>
+    {{else}}
+    </a>
+    {{/if}}
+    {{/each}}
+    {{#if carousel.slides.length '>' 1}}
+        {{> components/carousel-content-announcement}}
+        {{#if play_pause_button}}
+            {{> components/gordonbyte/carousel-play-pause-button}}
+        {{/if}}
+    {{/if}}
+</section>

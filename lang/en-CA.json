@@ -1,0 +1,10 @@
+{
+    "header": {
+        "welcome_back": "Good day, {name}",
+        "close_menu": "Close menu",
+        "menu": "Menu",
+        "pages_nav": "Pages",
+        "primary_nav": "Shop",
+        "utility_nav": "Account and cart"
+    }
+}

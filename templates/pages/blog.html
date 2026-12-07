@@ -1,0 +1,42 @@
+---
+products:
+    new:
+        limit: 50
+    featured:
+        limit: 50
+    top_sellers:
+        limit: 50
+blog:
+    recent_posts:
+      limit: 3
+    posts:
+        limit: 6
+        pages: 3
+        summary: 200
+---
+{{#partial "head"}}
+    {{#if pagination.blog.previous}}
+        <link rel="prev" href="{{pagination.blog.previous}}">
+    {{/if}}
+    {{#if pagination.blog.next}}
+        <link rel="next" href="{{pagination.blog.next}}">
+    {{/if}}
+{{/partial}}
+
+{{#partial "page"}}
+{{!-- {{> components/common/breadcrumbs breadcrumbs=breadcrumbs}} --}}
+
+
+<div class="breadcrumb-blog">
+    {{> components/common/breadcrumbs breadcrumbs=breadcrumbs}}
+</div>
+<section class="page blog-page-cs">
+    {{#each blog.posts}}
+        {{> components/gordonbyte/blog/post post=this theme_settings=../theme_settings}}
+    {{/each}}
+
+    {{> components/common/paginator pagination.blog}}
+</section>
+
+{{/partial}}
+{{> layout/base}}

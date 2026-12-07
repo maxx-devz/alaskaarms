@@ -1,0 +1,59 @@
+
+<div class="main-nav{{#if theme_settings.gb-menu-hide }} novisib{{/if}}">
+  <ul>
+    <li class="navPages-item navPages-item-page shopDropdown">
+      <a class="navPages-action shop-dropdown" data-collapsible="navPages-shop" aria-controls="navPages-shop">
+        <span>Shop <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512" width="14px" height="14px" fill="#000000"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M31.3 192h257.3c17.8 0 26.7 21.5 14.1 34.1L174.1 354.8c-7.8 7.8-20.5 7.8-28.3 0L17.2 226.1C4.6 213.5 13.5 192 31.3 192z"/></svg></span>
+      </a>
+      <div class="navPage-subMenu" id="navPages-shop" aria-hidden="false" tabindex="-1">
+          <ul class="navPage-subMenu-list">
+            {{#each categories}}
+                <li class="navPages-item">
+                {{#if ../theme_settings.navigation_design '===' 'simple'}}
+                    {{> components/gordonbyte/common/navigation-list theme_settings=../theme_settings }}
+                {{/if}}
+                {{#if ../theme_settings.navigation_design '===' 'alternate'}}
+                    {{> components/gordonbyte/common/navigation-list-alternate theme_settings=../theme_settings }}
+                {{/if}}
+                </li>
+            {{/each}}
+          </ul>
+      </div>
+    </li>
+    {{#each pages}}
+        {{#unless name "==" "Home"}}
+         <li class="navPages-item navPages-item-page" id="navPage-{{dashcase name}}">
+             <a class="navPages-action{{#if name '==' ../page.title}} activePage{{/if}} style-action"
+                href="{{url}}"
+                aria-label="{{name}}"
+             >
+                 <span>{{name}}</span>
+             </a>
+         </li>
+        {{/unless}}
+     {{/each}}
+     <li class="navPages-item navPages-item-page instDropdown">
+        <a  class="navPages-action shop-dropdown" data-collapsible="navPages-Instructions" aria-controls="navPages-Instructions"><span>Instructions <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512" width="14px" height="14px" fill="#000000"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M31.3 192h257.3c17.8 0 26.7 21.5 14.1 34.1L174.1 354.8c-7.8 7.8-20.5 7.8-28.3 0L17.2 226.1C4.6 213.5 13.5 192 31.3 192z"/></svg></span></a>
+        <div class="navPage-subMenu" id="navPages-Instructions" aria-hidden="false" tabindex="-1">
+            <ul class="navPage-subMenu-list">
+              <li class="navPages-item">
+                  <a href="" class="navPages-action">Ruger Ring Installation Instructions PDF</a>
+              </li>
+              <li class="navPages-item">
+                  <a href="" class="navPages-action">CZ RING Installation Instructions PDF</a>
+              </li>
+              <li class="navPages-item">
+                  <a href="" class="navPages-action">CZ Dove Tail Dimension PDF</a>
+              </li>
+              <li class="navPages-item">
+                  <a href="" class="navPages-action">Trigger Installation Instructions</a>
+              </li>
+              <li class="navPages-item">
+                  <a href="" class="navPages-action">Trigger Adjustment Instructions PDF</a>
+              </li>
+            </ul>
+        </div>
+
+     </li>
+   </ul>
+</div><!--.main-nav ends-->

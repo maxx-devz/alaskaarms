@@ -1,0 +1,20 @@
+<section class="toggle productView-description">
+    <h4 class="toggle-title">
+        {{lang 'products.description'}}
+        <a href="#description-content" class="toggleLink is-open" data-collapsible>
+            <span class="toggleLink-text toggleLink-text--on">
+                Hide Description
+            </span>
+            <span class="toggleLink-text toggleLink-text--off">
+                Show Description
+            </span>
+        </a>
+    </h4>
+
+    <div class="toggle-content is-open" id="description-content">
+        <div class="description-main">
+            {{{product.description}}}
+        </div>
+    </div>
+
+</section>

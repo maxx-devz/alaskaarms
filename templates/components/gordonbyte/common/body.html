@@ -1,0 +1,130 @@
+{{#if settings.request.absolute_path '===' '/pages/about-us' }}
+    <div class="aboutus-banner">
+        <h1>About Us</h1>
+    </div>
+{{/if}}
+
+<main class="body {{#if settings.request.absolute_path '===' '/pages/about-us' }}main-body-margin{{/if}}{{#if settings.request.absolute_path '===' '/pages/faq' }}faq-body{{/if}} {{#if settings.request.absolute_path '==' '/reviews/'}} custom-reviews {{/if}}" id="main-content" role="main" data-currency-code="{{currency_selector.active_currency_code}}"
+    style="margin-top: 0px !important; margin-bottom: 0px !important; background-color: #F0F0F0;">
+    {{#if settings.request.absolute_path '===' '/pages/faq' }}
+    <div class="innerpage-banner">
+        <img class="lazyload" data-src="https://cdn11.bigcommerce.com/s-ss0jklq92t/images/stencil/original/image-manager/faqs-hero-banner-2x.png?t=1709273436" alt="Faqs Banner">
+        <div class="innerpage-title">
+            <h1 class="page-heading">Frequently Asked Questions</h1> 
+        </div>
+    </div>
+    {{/if}}
+    {{#block "hero"}} {{/block}}
+    {{#if page_type '==' 'category'}}
+        <style>
+            .custom-hero-banner {
+                position: relative;
+                overflow: hidden;
+            }
+            
+            .custom-hero-banner__image {
+                position: absolute;
+                inset: 0;
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                object-position: center;
+                z-index: 0;
+            }
+            
+            .custom-hero-banner .title {
+                position: relative;
+                z-index: 1;
+            }
+        </style>
+        <div class="custom-hero-banner">
+            <img
+                class="custom-hero-banner__image"
+                src="{{theme_settings.gb-category-hero-banner}}"
+                alt=""
+                width="1600"
+                height="400"
+                loading="eager"
+                fetchpriority="high"
+                decoding="async"
+            >
+            <h1 class="title">
+                {{category.name}}
+            </h1>
+        </div>
+    {{/if}}
+
+    {{#or (if page_type '==' 'blog') (if page_type '==' 'blog_post')}}
+        <div class="blog-banner">
+            <div class="inner-container">
+                {{#unless theme_settings.hide_blog_page_heading }}
+                <h1 class="page-heading">{{ blog.name }}</h1>
+                {{/unless}}
+
+                <div class="input-container">
+                    <input type="text" placeholder="Search" class="search-input" id="search-blog">
+                    <button type="button" class="search-button" id="search-submit"><i class="fa fa-search"></i></button>
+
+                    <div class="search-results">
+                        <!-- list of search result -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    {{/or}}
+
+    <div class="container{{#if template '==' 'pages/home'}} container-delete{{/if}}">
+        {{#block "page"}} {{/block}}
+    </div>
+    {{#if page_type '==' "category"}}
+    <div class="made-in-alaska-section">
+        <div class="star-flex">
+            <span class="icon icon--ratingEmpty">
+                <svg aria-hidden="true" focusable="false">
+                    <use href="#icon-star"></use>
+                </svg>
+            </span>
+            <span class="icon icon--ratingEmpty">
+                <svg aria-hidden="true" focusable="false">
+                    <use href="#icon-star"></use>
+                </svg>
+            </span>
+            <span class="icon icon--ratingEmpty">
+                <svg aria-hidden="true" focusable="false">
+                    <use href="#icon-star"></use>
+                </svg>
+            </span>
+            <span class="icon icon--ratingEmpty">
+                <svg aria-hidden="true" focusable="false">
+                    <use href="#icon-star"></use>
+                </svg>
+            </span>
+            <span class="icon icon--ratingEmpty">
+                <svg aria-hidden="true" focusable="false">
+                    <use href="#icon-star"></use>
+                </svg>
+            </span>
+        </div>
+        <h2 style="background: rgba(0, 0, 0, 0.01);">ALL OF OUR PRODUCTS ARE CERTIFIED MADE IN ALASKA</h2>
+        <p style="background: rgba(0, 0, 0, 0.01);">Our customers have come to trust us because of the exceptional quality of our products based on more than 35
+            years background in the manufacturing world serving various industries, including the military, healthcare
+            and aerospace. Customized firearm products and accessories for them are the core of our business here at
+            Alaska Arms LLC.</p>
+    </div>
+    {{/if}}
+    {{> components/common/modal/modal}}
+    {{> components/common/alert/alert-modal}}
+</main>
+
+{{#or (if settings.request.absolute_path '===' '/pages/about-us')}}
+<div class="body-bg-color">
+    <div class="aboutus-contactus">
+        <h2>CONTACT US</h2>
+        <p>Customers can feel totally comfortable depending on the team at Alaska Arms LLC. Our business website features glowing comments from people who have purchased from our company before. Whether you're looking to buy excellent gunsmith parts, Ruger scope rings, Ruger gun parts or anything else, we're able to help you out. Call or email us at Alaska Arms LLC if you need more information. You can also send us a fax at 866-583-6319</p>
+        <div class="flex-buttons">
+            <a href="/pages/contact-us/">Send Message</a>
+            <a href="tel:9078418924">Call Us: 907-841-8924</a>
+        </div>
+    </div>
+</div>
+{{/or}}

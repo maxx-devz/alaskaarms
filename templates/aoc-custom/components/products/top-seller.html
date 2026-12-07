@@ -1,0 +1,61 @@
+<section class="sectionContainer mt-4" id="related-products">
+    <div class="product-list is-close">
+        <h2><a href="/collections/ruger-scope-rings/">Customers also purchased</a></h2>
+        <span class="toggleLink-text toggleLink-text--on">
+            Show List
+        </span>
+        <span class="toggleLink-text toggleLink-text--off">
+            Hide List
+        </span>
+    </div>
+
+    <ul class="productGrid productGrid--maxCol{{ columns }}" data-product-type="top_sellers" {{#if settings.data_tag_enabled}} data-list-name="Related Products" {{/if}} 
+        data-slick='{
+            "arrows": true,
+            "mobileFirst": true,
+            "autoplay": false,
+            "slidesToShow": 1,
+            "slidesToScroll": 1,
+            "dots": true,
+            "speed":1300,
+            "adaptiveHeight": true,
+            "infinite": false,
+            "responsive": [
+            {
+            "breakpoint": 1301,
+            "settings": {
+                "slidesToShow": 4,
+                "slidesToScroll": 4
+            }
+            },
+            {
+            "breakpoint": 992,
+            "settings": {
+                "slidesToShow": 3,
+                "slidesToScroll": 3
+            }
+            },
+            {
+            "breakpoint": 768,
+            "settings": {
+                "slidesToShow": 2,
+                "slidesToScroll": 2
+            }
+            },
+            {
+            "breakpoint": 600,
+            "settings": {
+                "slidesToShow": 1,
+                "slidesToScroll": 1
+            }
+            }
+            ]
+        }'
+        >
+        {{#each products}}
+            <li class="product {{#if name "==" "Ruger two extra round floor plate - standard cartridges"}}order-0{{/if}}{{#if name "==" "Ruger Extra Round Floor Plate-Standard Magnum calibers"}}order-1{{/if}}">
+                {{>components/gordonbyte/products/card settings=../settings show_compare=../show_compare show_rating=../settings.show_product_rating theme_settings=../theme_settings customer=../customer event=../event position=(add @index 1)}}
+            </li>
+        {{/each}}
+    </ul>
+</section>

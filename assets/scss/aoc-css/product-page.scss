@@ -1,0 +1,50 @@
+.productView-details .socialLinks {
+  padding-bottom: 2rem;
+  border-bottom: 2px solid rgba(0, 0, 0, 0.3);
+}
+
+.productView-details .video-container h4 {
+  text-transform: uppercase;
+  font-weight: bold;
+  margin-bottom: 20px;
+  margin-top: 20px;
+
+  .toggleLink {
+    display: none;
+  }
+}
+
+.productView-details .video-container .video {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+
+  .video-figure {
+    width: 150px;
+  }
+
+  .video-body {
+    flex: 1 1 100%;
+  }
+}
+
+.productView-details .video-container .videoGallery-item {
+  width: 100%;
+
+  h5 {
+    font-weight: bold;
+    text-transform: uppercase;
+  }
+}
+
+@media (max-width: 600px) {
+  .productView-details .video-container .video {
+    align-items: flex-start;
+  }
+}
+
+.product-body .star-count,
+.product-body .productReview-body,
+.product-body .productReview-author{
+    background: rgba(0, 0, 0, 0.01);
+}

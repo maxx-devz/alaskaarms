@@ -1,0 +1,259 @@
+.modal {
+  @media screen and (min-width: 1024px) {
+    max-height: 600px;
+  }
+
+  @media screen and (min-width: 1024px) and (max-width: 1440px) {
+    max-width: 80%;
+  }
+
+  .added-cart-header {
+    padding: 1rem;
+    border-bottom: 1px solid gray;
+    text-transform: uppercase;
+    font-size: 1.5rem;
+  }
+
+  .modal-body {
+    .previewCart {
+      .productView {
+        @media screen and (min-width: 801px) {
+          display: flex;
+          flex-direction: row;
+          padding: 0;
+        }
+
+        @media screen and (min-width: 1024px) {
+          width: 70%;
+        }
+
+        @media screen and (min-width: 801px) and (max-width: 1023px) {
+          width: 60%;
+        }
+
+        @media screen and (max-width: 800px) {
+          margin-bottom: 2rem;
+        }
+
+        .productView-img-container {
+          @media screen and (min-width: 1024px) {
+            &::after {
+              padding-bottom: 100%;
+            }
+          }
+
+          @media screen and (max-width: 550px) {
+            &::after {
+              padding-bottom: 30%;
+            }
+          }
+
+          @media screen and (min-width: 801px) and (max-width: 1023px) {
+            margin: 1rem 0;
+          }
+        }
+
+        .productView-image {
+          padding: 0;
+
+          @media screen and (min-width: 1024px) {
+            width: 80%;
+          }
+
+          @media screen and (max-width: 800px) {
+            width: 100%;
+            margin-bottom: 1rem;
+          }
+        }
+      }
+
+      .productView-details {
+        @media screen and (min-width: 1024px) {
+          padding: 0 3rem;
+        }
+
+        @media screen and (min-width: 801px) and (max-width: 1023px) {
+          padding-top: 0;
+        }
+
+        .productView-title {
+          text-align: start;
+          font-weight: 500;
+          text-transform: uppercase;
+          line-height: 1.4;
+        }
+
+        div,
+        dl {
+          display: none;
+        }
+
+        .productView-price,
+        .productView-brand {
+          display: block;
+          color: black;
+          font-family: "Oswald", sans-serif;
+          text-transform: uppercase;
+
+          &.productView-brand {
+            font-weight: normal;
+            font-size: 1.17rem;
+          }
+
+          &.productView-price {
+            width: fit-content;
+            font-size: 1.3rem;
+            font-weight: bold;
+
+            .button {
+              margin-bottom: 0;
+              padding: 5px 7px;
+              border-radius: 5px;
+              background-color: gainsboro;
+              border-color: rgb(151, 144, 144);
+
+              &:first-of-type {
+                margin-right: 0.78571rem;
+              }
+
+              &:last-of-type {
+                margin-left: 0.78571rem;
+                margin-right: 1.5rem;
+              }
+
+              svg {
+                fill: black;
+              }
+            }
+          }
+        }
+      }
+
+      .previewCartCheckout {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: center;
+
+        @media screen and (min-width: 1024px) {
+          width: 30%;
+          height: fit-content;
+        }
+
+        @media screen and (min-width: 801px) and (max-width: 1023px) {
+          width: 40%;
+        }
+
+        .button {
+          text-transform: uppercase;
+          font-weight: bold;
+        }
+
+        .button {
+          display: block;
+
+          &:first-of-type,
+          &:last-of-type {
+            background-color: #0d6c0a;
+            border: 1px solid #0d6c0a;
+            border-radius: 40px;
+            font-size: 1.2rem;
+            padding: 1.3rem;
+
+            @media screen and (min-width: 1024px) and (max-width: 1200px) {
+              font-size: 1rem;
+            }
+          }
+
+          &:last-of-type {
+            color: #0d6c0a;
+            background-color: transparent;
+            margin-bottom: 1rem;
+          }
+
+          &:nth-of-type(2) {
+            background-color: transparent;
+            color: #0d6c0a;
+            font-weight: normal;
+            border: 0;
+            font-size: 1.2rem;
+            position: relative;
+
+            @media screen and (min-width: 1024px) and (max-width: 1200px) {
+              font-size: 1rem;
+            }
+
+            &:hover {
+              background-color: transparent !important;
+            }
+
+            &::after {
+              content: "";
+              position: absolute;
+              right: unset;
+              top: 50%;
+              transform: translateY(-50%);
+              width: 50px;
+              height: 100%;
+              background-image: url("https://cdn11.bigcommerce.com/s-ss0jklq92t/images/stencil/original/image-manager/arrow-right-solid-2-.png?t=1728525471");
+              background-repeat: no-repeat;
+              background-position: left center;
+              background-size: 1rem;
+              margin-left: 5px;
+
+              @media screen and (min-width: 551px) and (max-width: 1023px) {
+                right: unset;
+              }
+            }
+          }
+        }
+
+        .button:first-of-type {
+          order: 1;
+          border: 2px solid transparent;
+          height: 52px !important;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+
+          &:hover {
+            background-color: #0d6c0a !important;
+            border: 2px solid transparent !important;
+          }
+        }
+
+        .previewCartCheckout-subtotal {
+          order: 2;
+          text-transform: uppercase;
+          color: black;
+          font-size: 1.2rem;
+          font-weight: normal;
+          margin: 1rem auto !important;
+          font-family: "Oswald", sans-serif;
+
+          .previewCartCheckout-price {
+            font-weight: bolder;
+            font-size: 2.5rem;
+          }
+        }
+
+        p[data-cart-quantity] {
+          order: 3;
+          display: none;
+        }
+
+        .button:last-of-type {
+          order: 4;
+        }
+
+        .button:nth-of-type(2) {
+          order: 5;
+        }
+      }
+    }
+  }
+}
+
+.cart-actions {
+  margin-bottom: 2rem;
+}

@@ -1,0 +1,871 @@
+ul.InstructionSubMenu {
+  li.navPages-item {
+    a {
+      position: relative;
+
+      &::before {
+        content: "";
+        background-image: url("data:image/svg+xml,%3Csvg width='12' height='15' viewBox='0 0 12 15' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M3.15625 9.06262H2.9375V7.75012H3.15625C3.51172 7.75012 3.8125 8.0509 3.8125 8.40637C3.8125 8.78918 3.51172 9.06262 3.15625 9.06262ZM6 7.75012H6.21875C6.4375 7.75012 6.65625 7.96887 6.65625 8.18762V9.93762C6.65625 10.1837 6.4375 10.3751 6.21875 10.3751H6V7.75012ZM6.875 0.750122V4.25012C6.875 4.74231 7.25781 5.12512 7.75 5.12512H11.25V13.0001C11.25 13.9845 10.457 14.7501 9.5 14.7501H2.5C1.51562 14.7501 0.75 13.9845 0.75 13.0001V2.50012C0.75 1.54309 1.51562 0.750122 2.5 0.750122H6.875ZM2.5 6.87512C2.25391 6.87512 2.0625 7.09387 2.0625 7.31262V10.8126C2.0625 11.0587 2.25391 11.2501 2.5 11.2501C2.71875 11.2501 2.9375 11.0587 2.9375 10.8126V9.93762H3.15625C3.97656 9.93762 4.6875 9.25403 4.6875 8.40637C4.6875 7.58606 3.97656 6.87512 3.15625 6.87512H2.5ZM5.125 10.8126C5.125 11.0587 5.31641 11.2501 5.5625 11.2501H6.21875C6.92969 11.2501 7.53125 10.6759 7.53125 9.93762V8.18762C7.53125 7.47668 6.92969 6.87512 6.21875 6.87512H5.5625C5.31641 6.87512 5.125 7.09387 5.125 7.31262V10.8126ZM8.625 6.87512C8.37891 6.87512 8.1875 7.09387 8.1875 7.31262V10.8126C8.1875 11.0587 8.37891 11.2501 8.625 11.2501C8.84375 11.2501 9.0625 11.0587 9.0625 10.8126V9.50012H9.9375C10.1562 9.50012 10.375 9.30872 10.375 9.06262C10.375 8.84387 10.1562 8.62512 9.9375 8.62512H9.0625V7.75012H9.9375C10.1562 7.75012 10.375 7.55872 10.375 7.31262C10.375 7.09387 10.1562 6.87512 9.9375 6.87512H8.625ZM7.75 0.750122L11.25 4.25012H7.75V0.750122Z' fill='white'/%3E%3C/svg%3E%0A");
+        background-repeat: no-repeat;
+        background-position: center center;
+        width: 30px;
+        height: 30px;
+        position: absolute;
+        left: -5px;
+        top: 50%;
+        transform: translateY(-50%);
+      }
+
+      &:hover {
+        &:before {
+          background-image: url("data:image/svg+xml,%3Csvg width='12' height='15' viewBox='0 0 12 15' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M3.15625 9.06262H2.9375V7.75012H3.15625C3.51172 7.75012 3.8125 8.0509 3.8125 8.40637C3.8125 8.78918 3.51172 9.06262 3.15625 9.06262ZM6 7.75012H6.21875C6.4375 7.75012 6.65625 7.96887 6.65625 8.18762V9.93762C6.65625 10.1837 6.4375 10.3751 6.21875 10.3751H6V7.75012ZM6.875 0.750122V4.25012C6.875 4.74231 7.25781 5.12512 7.75 5.12512H11.25V13.0001C11.25 13.9845 10.457 14.7501 9.5 14.7501H2.5C1.51562 14.7501 0.75 13.9845 0.75 13.0001V2.50012C0.75 1.54309 1.51562 0.750122 2.5 0.750122H6.875ZM2.5 6.87512C2.25391 6.87512 2.0625 7.09387 2.0625 7.31262V10.8126C2.0625 11.0587 2.25391 11.2501 2.5 11.2501C2.71875 11.2501 2.9375 11.0587 2.9375 10.8126V9.93762H3.15625C3.97656 9.93762 4.6875 9.25403 4.6875 8.40637C4.6875 7.58606 3.97656 6.87512 3.15625 6.87512H2.5ZM5.125 10.8126C5.125 11.0587 5.31641 11.2501 5.5625 11.2501H6.21875C6.92969 11.2501 7.53125 10.6759 7.53125 9.93762V8.18762C7.53125 7.47668 6.92969 6.87512 6.21875 6.87512H5.5625C5.31641 6.87512 5.125 7.09387 5.125 7.31262V10.8126ZM8.625 6.87512C8.37891 6.87512 8.1875 7.09387 8.1875 7.31262V10.8126C8.1875 11.0587 8.37891 11.2501 8.625 11.2501C8.84375 11.2501 9.0625 11.0587 9.0625 10.8126V9.50012H9.9375C10.1562 9.50012 10.375 9.30872 10.375 9.06262C10.375 8.84387 10.1562 8.62512 9.9375 8.62512H9.0625V7.75012H9.9375C10.1562 7.75012 10.375 7.55872 10.375 7.31262C10.375 7.09387 10.1562 6.87512 9.9375 6.87512H8.625ZM7.75 0.750122L11.25 4.25012H7.75V0.750122Z' fill='limegreen'/%3E%3C/svg%3E%0A");
+        }
+      }
+    }
+  }
+}
+
+//product page accordion
+#related-products {
+  .toggleLink-text {
+    font-family: "Oswald", sans-serif !important;
+  }
+}
+
+section#related-products {
+  &:not(.mt-4) {
+    margin-top: 0 !important;
+  }
+}
+
+html .page-full-info section#product-reviews {
+  border-bottom: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+.product {
+  .card {
+    .card-body {
+      display: flex;
+      justify-content: flex-start;
+      align-items: flex-start;
+      flex-direction: column;
+      min-height: 180px !important;
+
+      .card-text-price {
+        margin-top: auto;
+      }
+    }
+  }
+}
+
+//blog page
+.blog-banner {
+  box-sizing: border-box;
+  min-height: 400px;
+  margin: 0;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-image: url("https://cdn11.bigcommerce.com/s-ss0jklq92t/images/stencil/original/image-manager/blog-banner-img.png?t=1737684060");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  width: 100%;
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba($color: #000000, $alpha: 0.3);
+    z-index: 49;
+  }
+
+  .inner-container {
+    z-index: 50;
+    width: 40%;
+
+    @media screen and (max-width: 550px) {
+      width: 90%;
+    }
+
+    .page-heading {
+      color: white;
+      font-size: 40px !important;
+    }
+
+    .input-container {
+      width: 100%;
+      min-height: 30px;
+      position: relative;
+
+      .search-results {
+        width: 75%;
+        position: absolute;
+        left: 30px;
+        background-color: #505b4d;
+        padding: 10px;
+        opacity: 0;
+        transition: 0.2s opacity ease;
+
+        > a {
+          display: -webkit-box;
+          -webkit-box-orient: vertical;
+          -webkit-line-clamp: 1;
+          line-clamp: 1;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          color: white;
+          margin: 10px 0;
+
+          &:hover {
+            text-decoration: underline;
+          }
+        }
+      }
+
+      input {
+        width: 100%;
+        height: 100%;
+        border-radius: 30px;
+        padding: 15px 40px;
+        border: 0;
+        outline: 0;
+        background-color: #505b4d;
+        color: white;
+        font-size: 16px;
+
+        &::placeholder {
+          color: white;
+        }
+      }
+
+      button {
+        position: absolute;
+        border: 0;
+        outline: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        right: 0;
+        background-color: #325825;
+        width: 20%;
+        height: 100%;
+        color: white;
+        font-family: "Oswald", sans-serif;
+        font-size: 18px;
+        text-transform: uppercase;
+        border-radius: 0 35px 35px 0;
+      }
+    }
+  }
+}
+
+.breadcrumb-blog {
+  margin-bottom: 50px;
+  margin-top: 30px;
+
+  .breadcrumb {
+    font-family: "Oswald", sans-serif;
+    font-size: 17px;
+    text-transform: uppercase;
+  }
+}
+
+.blog-page-cs {
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  max-width: 90%;
+  margin: 0 auto;
+
+  @media screen and (max-width: 550px) {
+    flex-direction: column;
+  }
+
+  @media screen and (max-width: 800px) {
+    max-width: 100%;
+  }
+
+  .blog {
+    width: 33%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    border: 0 !important;
+
+    @media screen and (max-width: 550px) {
+      width: 100%;
+    }
+
+    @media screen and (min-width: 768px) and (max-width: 1024px) {
+      width: 50%;
+    }
+
+    &.blog-list {
+      margin-bottom: 30px;
+
+      .blog-header {
+        width: 100% !important;
+        height: 150px !important;
+        max-height: 150px !important;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .blog-date {
+        font-family: "Poppins", sans-serif;
+        color: black;
+        margin-top: auto;
+      }
+
+      .blog-post-figure {
+        order: -1;
+        padding: 0;
+      }
+    }
+
+    .blog-post-figure {
+      width: 100% !important;
+      max-width: 100% !important;
+      max-height: 350px;
+      height: 350px;
+      margin-bottom: 30px;
+
+      .blog-thumbnail {
+        height: 100%;
+        margin: 0 !important;
+
+        a {
+          height: 100%;
+          width: 100%;
+
+          img {
+            height: 100%;
+            object-fit: cover;
+            border-radius: 8px;
+          }
+        }
+      }
+    }
+
+    .blog-post-body {
+      width: 100% !important;
+      padding: 0;
+
+      .blog-post {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: flex-start;
+
+        > div {
+          -webkit-line-clamp: 2;
+          line-clamp: 2;
+          display: -webkit-box;
+          -webkit-box-orient: vertical;
+          text-overflow: ellipsis;
+          overflow: hidden;
+        }
+
+        .read-more {
+          font-family: "Oswald", sans-serif;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          font-size: 15px;
+          text-transform: uppercase;
+          font-weight: bold;
+          margin-top: 20px;
+
+          &:after {
+            content: "";
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 448 512'%3E%3C!--!Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.--%3E%3Cpath fill='%23000000' d='M438.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L338.8 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l306.7 0L233.4 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            width: 15px;
+            height: 15px;
+            display: block;
+            margin-left: 10px;
+          }
+        }
+      }
+    }
+  }
+
+  .pagination {
+    flex: 1 1 100%;
+  }
+}
+
+/* blog post */
+.blog_post-cs {
+  background-color: #f0f0f0;
+
+  nav[aria-label="Breadcrumb"] {
+    margin-bottom: 50px;
+    margin-top: 30px;
+
+    .breadcrumb {
+      font-family: "Oswald", sans-serif;
+      font-size: 17px;
+      text-transform: uppercase;
+    }
+
+    &:first-of-type {
+      display: none;
+    }
+  }
+
+  .recent-post-wrapper {
+    padding: 10px;
+    margin-top: 50px;
+    margin-bottom: 50px;
+
+    h3 {
+      font-family: "Oswald", sans-serif;
+      font-size: 30px;
+      text-align: center !important;
+      font-weight: bold;
+    }
+
+    .inner-container {
+      display: flex;
+      justify-content: flex-start;
+      align-items: flex-start;
+
+      @media screen and (max-width: 550px) {
+        flex-direction: column;
+      }
+
+      .blog {
+        width: 33%;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: flex-start;
+        border: 0 !important;
+
+        @media screen and (max-width: 550px) {
+          width: 100%;
+        }
+
+        @media screen and (min-width: 768px) and (max-width: 1024px) {
+          width: 50%;
+        }
+
+        &.blog-list {
+          .blog-post-figure {
+            order: -1;
+          }
+        }
+
+        .blog-post-figure {
+          width: 100% !important;
+          max-width: 100% !important;
+          max-height: 350px;
+          height: 350px;
+          margin-bottom: 30px;
+          padding: 0;
+
+          .blog-thumbnail {
+            height: 100%;
+            margin: 0 !important;
+
+            a {
+              height: 100%;
+              width: 100%;
+
+              img {
+                height: 100%;
+                object-fit: cover;
+                border-radius: 8px;
+              }
+            }
+          }
+        }
+
+        .blog-post-body {
+          width: 100%;
+          padding: 0;
+        }
+
+        .blog-post {
+          display: flex;
+          flex-direction: column;
+          justify-content: flex-start;
+          align-items: flex-start;
+
+          > div {
+            -webkit-line-clamp: 2;
+            line-clamp: 2;
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            text-overflow: ellipsis;
+            overflow: hidden;
+          }
+
+          a,
+          .read-more {
+            font-family: "Oswald", sans-serif;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 15px;
+            text-transform: uppercase;
+            font-weight: bold;
+            margin-top: 20px;
+
+            &:after {
+              content: "";
+              background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 448 512'%3E%3C!--!Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.--%3E%3Cpath fill='%23000000' d='M438.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L338.8 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l306.7 0L233.4 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z'/%3E%3C/svg%3E");
+              background-repeat: no-repeat;
+              width: 15px;
+              height: 15px;
+              display: block;
+              margin-left: 10px;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .full-width-blog {
+    margin-top: 50px;
+    margin-bottom: 50px;
+    max-width: 70%;
+    box-shadow: 0 2px 5px rgba($color: #000000, $alpha: 0.3);
+    padding: 4em;
+    border-radius: 8px;
+
+    @media screen and (max-width: 800px) {
+      max-width: none;
+      padding: 2em;
+    }
+
+    .blog-header {
+      margin-bottom: 40px;
+
+      h2,
+      p {
+        text-align: center;
+        color: black !important;
+      }
+
+      p {
+        font-family: "Poppins", sans-serif;
+        font-size: 15px;
+      }
+
+      h2 {
+        font-size: 40px;
+        max-width: 70%;
+        text-transform: capitalize;
+        margin: 0 auto;
+
+        @media screen and (max-width: 800px) {
+          font-size: 30px;
+          max-width: 90%;
+          margin-bottom: 10px;
+        }
+      }
+    }
+
+    .blog-post-figure {
+      padding: 0;
+
+      a {
+        display: block;
+
+        img {
+          max-width: none;
+        }
+      }
+    }
+
+    p {
+      font-family: "Poppins", sans-serif;
+      color: black;
+      font-size: 15px;
+    }
+
+    .blog-post-body {
+      li {
+        font-family: "Poppins", sans-serif;
+        color: black;
+      }
+
+      p {
+        font-family: "Poppins", sans-serif;
+        color: black !important;
+
+        > strong {
+          font-size: 30px !important;
+          font-family: "Oswald", sans-serif;
+        }
+      }
+    }
+
+    .tags,
+    .socialLinks {
+      display: none !important;
+    }
+  }
+}
+
+/* product card */
+.card-body p.card-text .card-review-total {
+  font-size: 1.1rem;
+}
+
+/* cart page */
+.cart-actions {
+  .button--primary {
+    padding: 1.5rem 6rem;
+    font-size: 1.3rem;
+  }
+}
+
+.cart-item-name__label {
+  font-weight: bold;
+}
+
+/* product page */
+.productView-holder {
+  .dropdown-menu-button {
+    .icon {
+      transform: translateX(10px);
+      margin-left: 0;
+    }
+  }
+
+  #wishlist-dropdown.is-open .button {
+    font-size: 1.4rem;
+  }
+
+  h2.productView-brand {
+    font-size: unset;
+    margin-bottom: 0;
+    color: #222222;
+
+    > a {
+      font-size: 20px;
+      color: #222222;
+    }
+  }
+
+  .productView-rating {
+    #productReview_link {
+      margin: 0 0.5rem;
+    }
+  }
+
+  .form-select--small {
+    max-width: 31rem;
+  }
+
+  .productView-options .add-to-cart-buttons {
+    margin-bottom: 1rem !important;
+  }
+
+  @media (max-width: 550px) {
+    .productView-options form.form.form-wishlist.form-action {
+      display: inline-block;
+      width: 100% !important;
+      padding-left: 0 !important;
+    }
+  }
+}
+
+//makes product image sticky
+@media (min-width: 1000px) {
+  .product-body .productView {
+    align-items: flex-start;
+    position: relative;
+
+    .productView-images {
+      position: sticky;
+      top: 130px;
+    }
+
+    .productView-title {
+      font-size: 50px;
+    }
+  }
+}
+
+//product image
+.productView-img-container::after {
+  padding-bottom: 80%;
+}
+
+//login page
+.login {
+  margin-top: 0;
+  margin-bottom: 0;
+  padding: 2rem 0;
+}
+
+//breadcrumbs on product page (mobile)
+@media (max-width: 600px) {
+  nav[aria-label="Breadcrumb"] {
+    max-width: 90%;
+    margin: 0 auto;
+    overflow-x: scroll;
+
+    > .breadcrumbs {
+      display: block;
+      width: max-content;
+    }
+  }
+}
+
+.category-header-image {
+  display: none !important;
+}
+
+/** product card **/
+.custom-featured-home {
+  .productGrid {
+    .button {
+      position: relative !important;
+      width: 100%;
+    }
+
+    p[data-test-info-type="productRating"] {
+      padding: 0 1.5rem;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+
+      span {
+        display: inline-block !important;
+      }
+    }
+  }
+}
+
+.productView-price {
+  padding-top: 20px;
+}
+
+.form-label--inlineSmall small {
+  display: none !important;
+}
+
+#productReviews-content {
+  padding: 117px 0px;
+  background-image: url("https://cdn11.bigcommerce.com/s-ss0jklq92t/images/stencil/original/image-manager/review-bgimage.png?t=1776134331");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center center;
+}
+
+.productReview-body {
+  color: #ffffff;
+  font-family: "Oswald", sans-serif;
+  text-transform: uppercase;
+  text-align: center;
+  font-size: 30px;
+  // width: 70%;
+  margin: auto;
+  margin-bottom: 22px;
+}
+
+.productCarousel-slide > article > header {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.productReview-title {
+  text-align: center;
+}
+
+.productReview-author {
+  text-align: center;
+  color: #ffffff;
+  font-family: "Oswald", sans-serif;
+  font-size: 16px;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.icon--ratingFull svg {
+  fill: #ffbd00;
+}
+
+.aoc-product-rating > span > .rating--small .icon {
+  height: 1.5rem;
+  width: 1.5rem;
+  margin-top: -3px;
+}
+
+.productReview-rating {
+  margin-bottom: 1rem;
+}
+
+.star-count {
+  color: #ffffff;
+  // font-family: "Oswald", sans-serif;
+  font-size: 15px;
+}
+
+.start-and-rating-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.productReview-author > span {
+  color: #ffffff;
+  font-size: 15px !important;
+  font-family: "Poppins", sans-serif;
+  margin-top: 3px;
+  text-transform: capitalize;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.productReview-author > span > img {
+  height: 14px;
+  width: 14px;
+  object-fit: contain;
+}
+
+.product-pdp > .slick-next::before {
+  background-image: none !important;
+}
+
+.product-pdp > .slick-next::before {
+  content: "\f061"; /* Unicode for fa-arrow-right */
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  color: #315825;
+  height: auto;
+}
+
+.product-pdp > .slick-prev::before {
+  background-image: none !important;
+}
+
+.product-pdp > .slick-prev::before {
+  content: "\f060"; /* Unicode for fa-arrow-left */
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  color: #315825;
+  height: auto;
+}
+
+.product-pdp > .slick-prev.slick-arrow {
+  background: white;
+  height: 35px;
+  width: 61px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-top-left-radius: 33px;
+  border-bottom-left-radius: 33px;
+}
+
+.product-pdp > .slick-next.slick-arrow {
+  background: white;
+  height: 35px;
+  width: 61px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-top-right-radius: 33px;
+  border-bottom-right-radius: 33px;
+}
+
+#productReviews-content > .productCarousel > .slick-list {
+  width: 70%;
+  margin: auto;
+}
+
+.product-pdp > .slick-prev {
+  left: 8.64286rem;
+}
+.product-pdp > .slick-next {
+  right: 8.64286rem;
+}
+
+@media (max-width: 1000px) {
+  .product-pdp > .slick-prev {
+    left: 2.64286rem;
+  }
+  .product-pdp > .slick-next {
+    right: 2.64286rem;
+  }
+  #productReviews-content > .productCarousel > .slick-list {
+    width: 85%;
+    margin: auto;
+  }
+}
+
+@media (max-width: 800px) {
+  .product-pdp > .slick-prev {
+    left: 35%;
+    top: 24rem;
+  }
+  .product-pdp > .slick-next {
+    right: 35%;
+    top: 24rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .product-pdp > .slick-prev {
+    left: 35%;
+    top: 120%;
+  }
+  .product-pdp > .slick-next {
+    right: 35%;
+    top: 120%;
+  }
+}
+
+@media (max-width: 500px) {
+  .product-pdp > .slick-prev {
+    left: 25%;
+    top: 120%;
+  }
+  .product-pdp > .slick-next {
+    right: 25%;
+    top: 120%;
+  }
+}
+
+.aoc-product-rating > span > span > svg {
+  fill: #fad311 !important;
+}
+
+.breadcrumb-label[href$="alaskaarmsllc.com/"] > span,
+.is-active > a[href$="cart.php"] > span {
+    color: #666666;
+}
+
+.breadcrumb-label[href$="alaskaarmsllc.com/"] > span,
+.is-active > a[href$="cart.php"] > span {
+    color: #666666 !important;
+} 
+
+// Contact Us ADA Form Label
+.page_contact_form-cs .form-label small{
+    color: #6B6B6B;
+}

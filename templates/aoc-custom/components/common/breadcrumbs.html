@@ -1,0 +1,45 @@
+<nav aria-label="custom-Breadcrumb">
+    <ol class="breadcrumbs">
+        {{#unless theme_settings.hide_breadcrumbs }}
+        {{#each breadcrumbs}}
+        <li class="breadcrumb {{#if @last}}is-active{{/if}}">
+            <a class="breadcrumb-label" href="{{url}}" {{#if @last}}aria-current="page" {{/if}}>
+                {{#if @index 0}}
+                <span style="text-align: left;
+                font: normal normal normal 18px/28px Roboto;
+                letter-spacing: 0px;
+                color: #222222;
+                opacity: 1;">{{name}}</span>
+                {{else}}
+                <span style="text-align: left;
+                font: normal normal bold 18px/28px Roboto;
+                letter-spacing: 0px;
+                color: #222222;
+                opacity: 1;">{{name}}</span>
+                {{/if}}
+            </a>
+        </li>
+        {{/each}}
+        {{/unless}}
+    </ol>
+</nav>
+
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement":
+    [
+        {{#each breadcrumbs}}
+        {
+            "@type": "ListItem",
+            "position": {{add @index 1}},
+            "item": {
+                "@id": {{{JSONstringify url}}},
+                "name": {{{JSONstringify name}}}
+            }
+        }{{#unless @last}},{{/unless}}
+        {{/each}}
+    ]
+}
+</script>

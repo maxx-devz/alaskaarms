@@ -1,0 +1,5 @@
+node_modules
+secrets.stencil.json
+parsed
+stencil_context
+assets/dist

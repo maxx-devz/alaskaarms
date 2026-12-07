@@ -1,0 +1,244 @@
+{{#if banners.bottom}}
+    {{#if settings.data_tag_enabled}}
+        <div class="banners" data-banner-location="bottom">
+            {{#each (limit banners.bottom_metadata 1)}}
+                <div class="banner" data-event-type="promotion" data-entity-id="{{this.id}}" data-name="{{this.banner-name}}" data-position="{{this.location}}" data-name="{{this.banner-name}}">
+                    <div data-event-type="promotion-click">
+                        {{{this.content}}}
+                    </div>
+                </div>
+            {{/each}}
+        </div>
+    {{else}}
+        <div class="banners" data-banner-location="bottom">
+            <div class="banner">
+                {{{limit banners.bottom 1}}}
+            </div>
+        </div>
+    {{/if}}
+
+{{/if}}
+{{#if settings.request.absolute_path '===' '/pages/faq' }}
+<div class="grid-below-carousel-bg">
+    <div class="grid-below-carousel">
+        <div class="grid-box">
+            <img src="https://store-ss0jklq92t.mybigcommerce.com/content/homepage/High-Prescicion_icon.png" data-src="https://store-ss0jklq92t.mybigcommerce.com/content/homepage/High-Prescicion_icon.png" class=" lazyloaded" alt="High Precision Icon">
+            <p>High-Precision Products</p>
+        </div>
+        <div class="grid-box">
+            <img src="https://store-ss0jklq92t.mybigcommerce.com/content/homepage/USA_icon.png" data-src="https://store-ss0jklq92t.mybigcommerce.com/content/homepage/USA_icon.png" class=" lazyloaded" alt="USA Icon">
+            <p>Proudly Usa-Made</p>
+        </div>
+        <div class="grid-box">
+            <img src="https://store-ss0jklq92t.mybigcommerce.com/content/homepage/Years_icon.png" data-src="https://store-ss0jklq92t.mybigcommerce.com/content/homepage/Years_icon.png" class=" lazyloaded" alt="35+ Years Background">
+            <p>35+ Years Background</p>
+        </div>
+    </div>
+</div>
+{{/if}}
+
+<footer class="footer top-new" role="contentinfo">
+    <h2 class="footer-title-sr-only" style="color: #FFFFFF;">{{lang 'footer.title'}}</h2>
+    <div class="container">
+        <section class="footer-info{{#if theme_settings.gb-footer-style '==' 3}} footer_three{{/if}}">
+
+            <article class="footer-info-col footer-info-holder" data-section-type="storeInfo">
+                <div class="footer-logo">
+                  {{#if page_type '===' 'default'}}
+                      <div class="header-logo header-logo--{{theme_settings.logo-position}}">
+                          {{> components/gordonbyte/common/store-logo-footer }}
+                      </div>
+                  {{else}}
+                      <div class="header-logo header-logo--{{theme_settings.logo-position}}">
+                          {{> components/gordonbyte/common/store-logo-footer }}
+                      </div>
+                  {{/if}}
+                </div>
+
+                <div class="flex-p">
+                    <img src="https://store-ss0jklq92t.mybigcommerce.com/content/homepage/location-dot-solid.svg" alt="location icon">
+                    {{#if settings.address}}
+                        <address>{{nl2br settings.address}}</address>
+                    {{/if}}
+                </div>
+
+                <div class="flex-p">
+                    <img src="https://store-ss0jklq92t.mybigcommerce.com/content/homepage/phone-solid%20%282%29.svg" alt="phone number">
+                    {{#if settings.phone_number}}
+                        <a href="tel:{{settings.phone_number}}">
+                            <strong>{{settings.phone_number}}</strong>
+                        </a>
+                    {{/if}}
+                </div>
+                <div class="flex-p">
+                    <img src="https://store-ss0jklq92t.mybigcommerce.com/content/homepage/fax-solid.svg" alt="fax machine">
+                    <strong>866-583-6319</strong>
+                </div>
+                <div style="display: none;">
+                    {{> components/gordonbyte/common/social-links}}
+                </div>
+                <div class="flex-p">
+                    <img src="https://store-ss0jklq92t.mybigcommerce.com/content/homepage/clock-solid.svg" alt="clock icon">
+                    <strong>Mon-Fri, 7am-7pm (Alaska Time)</strong>
+                </div>
+
+                <div class="socmed-flex">
+                    <div class="soc-icon">
+                        <a href="https://www.facebook.com/Alaska-Arms-LLC-220218968042963/" target="_blank">
+                            <img src="https://store-ss0jklq92t.mybigcommerce.com/content/homepage/facebook-f.svg" alt="facebook icon">
+                        </a>
+                    </div>
+                    <div class="soc-icon">
+                        <a href="https://www.youtube.com/user/alaskaarmsllc" target="_blank">
+                            <img src="https://store-ss0jklq92t.mybigcommerce.com/content/homepage/youtube-icon.svg" alt="youtube icon">
+                        </a>
+                    </div>
+                </div>
+                
+            </article>
+            
+            <article class="footer-info-col footer-link" data-section-type="footer-webPages" style="display: none;">
+                <h2 class="footer-info-heading">{{lang 'footer.navigate'}}</h2>
+                <ul class="footer-info-list">
+                    {{#each (limit pages (subtract theme_settings.gb-footer-columnLinks 1))}}
+                        <li>
+                            <a href="{{url}}">{{name}}</a>
+                        </li>
+                    {{/each}}
+                    <li>
+                        <a href="{{urls.sitemap}}">{{lang 'sitemap.page_title'}}</a>
+                    </li>
+                </ul>
+            </article>
+
+            <article class="footer-info-col footer-info-holder" data-section-type="footer-categories">
+                <h2 class="footer-info-heading">Product Instructions Sheets</h2>
+                <ul class="footer-info-list">
+                    {{#each (limit categories theme_settings.gb-footer-columnLinks)}}
+                        <li style="display: none;">
+                            <a href="{{url}}">{{name}}</a>
+                        </li>
+                    {{/each}}
+                    <li>
+                        <a href="https://store-ss0jklq92t.mybigcommerce.com/content/instructions-menu/RugerRingInstallationInstructions.pdf" target="_blank">Ruger Ring Installation Instructions PDF</a>
+                    </li>
+                    <li>
+                        <a href="https://store-ss0jklq92t.mybigcommerce.com/content/instructions-menu/CZRingInstallationInstructions.pdf" target="_blank">CZ Ring Installation Instructions PDF</a>
+                    </li>
+                    <li>
+                        <a href="https://store-ss0jklq92t.mybigcommerce.com/content/instructions-menu/CZDoveTailDimensions.pdf" target="_blank">CZ Dove Tail Dimension PDF</a>
+                    </li>
+                    <li>
+                        <a href="https://store-ss0jklq92t.mybigcommerce.com/content/instructions-menu/TriggerInstallationInstructions.pdf" target="_blank">Trigger Installation Instructions PDF</a>
+                    </li>
+                    <li>
+                        <a href="https://store-ss0jklq92t.mybigcommerce.com/content/instructions-menu/TriggerAdjustmentInstructions.pdf" target="_blank">Trigger Adjustment Instructions PDF</a>
+                    </li>
+                </ul>
+            </article>
+
+            <article class="footer-info-col footer-link" data-section-type="Information">
+                <h2 class="footer-info-heading">Information</h2>
+                <ul class="footer-info-list">
+                    <li>
+                        <a href="/pages/about-us">About Us</a>
+                    </li>
+                    <li>
+                        <a href="/pages/contact-us">Contact Us</a>
+                    </li>
+                    <li>
+                        <a href="/pages/faq">FAQs</a>
+                    </li>
+                    <li>
+                        <a href="/videos">Videos</a>
+                    </li>
+                    <li>
+                        <a href="/pages/privacy-policy">Privacy Policy</a>
+                    </li>
+                    <li>
+                        <a href="/shipping-returns/">Shipping &amp; Returns</a>
+                    </li>
+                    <li>
+                        <a href="/pages/secure-shopping">Secure Shopping</a>
+                    </li>
+                </ul>
+            </article>
+
+            <article class="footer-info-col footer-link" data-section-type="footer-categories" style="display: none;">
+                <h2 class="footer-info-heading">{{lang 'footer.categories'}}</h2>
+                <ul class="footer-info-list">
+                    {{#each (limit categories theme_settings.gb-footer-columnLinks)}}
+                        <li>
+                            <a href="{{url}}">{{name}}</a>
+                        </li>
+                    {{/each}}
+                </ul>
+            </article>
+
+
+            <article class="footer-info-col footer-link" data-section-type="footer-brands" style="display: none;">
+              {{#and theme_settings.shop_by_brand_show_footer shop_by_brand.length}}
+                <h2 class="footer-info-heading">{{lang 'footer.brands'}}</h2>
+                <ul class="footer-info-list">
+                    {{#each (limit shop_by_brand (subtract theme_settings.gb-footer-columnLinks 1))}}
+                        <li>
+                            <a href="{{url}}">{{name}}</a>
+                        </li>
+                    {{/each}}
+                    <li><a href="{{urls.brands}}">{{lang 'common.view_all'}}</a></li>
+                </ul>
+                {{/and}}
+            </article>
+
+            {{#if theme_settings.gb-footer-style "==" 1}}
+            <article class="footer-info-col footer-news" data-section-type="newsletterSubscription">
+                {{#if settings.show_newsletter_box}}
+                    {{> components/gordonbyte/common/newsletter/subscription-form }}
+                {{/if}}
+            </article>
+            {{/if}}
+
+            {{#if theme_settings.gb-footer-style "==" 2}}
+                <div class="footer-info-col footer-blog">
+                  {{#if settings.show_newsletter_box}}
+                        {{> aoc-custom/components/common/subscription-form}}
+                    {{/if}}
+                    {{> components/common/payment-icons}}
+                </div>
+            {{/if}}
+
+        </section>
+
+        <div class="footer-geotrust-ssl-seal">
+            {{{region name="ssl_site_seal--global"}}}
+        </div>
+
+    </div>
+
+        <div class="footer-copyright">
+            <div class="container">
+      
+              <div class="copyright-holder">
+                <div class="copyright-right">
+                    {{> components/common/payment-icons}}
+                </div>
+      
+                <div class="copyright-left">
+                  {{#if theme_settings.show_copyright_footer}}
+                          <span class="powered-by">&copy; {{moment format="YYYY"}} {{settings.store_name}} </span>
+                  {{/if}}
+                  {{#if theme_settings.show_powered_by}}
+                          <span class="powered-by">{{lang 'footer.powered_by'}} <a href="https://www.bigcommerce.com?utm_source=merchant&amp;utm_medium=poweredbyBC" rel="nofollow">BigCommerce</a></span>
+                  {{/if}}
+                  {{#if settings.paypal_commerce_credit_message}}
+                      <span class="paypal-credit">{{nl2br settings.paypal_commerce_credit_message}}</span>
+                  {{/if}}
+                </div>
+              </div><!--.copyright-holder ends-->
+      
+            </div>
+        </div>
+</footer>
+
+{{{region name="home_below_footer"}}}
+{{{region name="home_below_footer--global"}}}

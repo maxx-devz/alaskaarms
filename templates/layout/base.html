@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html class="no-js" lang="{{ locale_name }}">
+    <head>
+        <title>{{ head.title }}</title>
+        {{!--{{{ resourceHints }}}--}}
+        {{{ head.meta_tags }}}
+        {{{ head.config }}}
+        {{#block "head"}} {{/block}}
+
+        <link href="{{ head.favicon }}" rel="shortcut icon">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="format-detection" content="telephone=no">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+        <script defer type='text/javascript' src='https://bc-stencil-production.s3.amazonaws.com/ylHN7yq_NcU3JuGZvCAFVPECkclH6glJak_vBS8zXDgUOP5TLdJZ0SqKSSEHiKY607-__57M0xpaeGFvjEv41x7-4xm6HeSzpFZefG3vnergVfkfAUkkyCinTnqpABBy63p5SvcIJCkLKkD88iaF8MKm_x8EhAhpNtw_WY5LEN-xTv08fO0GUdXYum8udFf8-A8okBMonA8XLlgTE_m8V3blj4kTmJem6R87ZwdNSaoSzW0Wemsw2T9vLqce91GteOLKNdAw_pZaeqHWyfRyzbuXFPjAF-_qao4CkFzX91DFi3b0Q70YZ_EoGtwog5eLrtYTmIJIj2Ilyapmlt61x3zblOHJW7ln7JnQLjcWpgLpNPzix004ZTca7Cf7uvCi70LUJIbX2bZTWPKXF6ERoxUDQK8pMqS81Tziqw9crGL8ISLtOuGtZIurwG3fV0Pntuxci4UQH66JfWj4OCZ06MODfaGQ-GB0VWckhRFnWVeJBKy8pB8EQmS-Lxj-CtwYqHm_0kGYzmPAgp6qkXp0SCdylCfwBfXNIhigUJJ1nc39QdMSx6uQF7ViZF_gaH_TqrEqNcdfaE8AiOc43xb0CN-tZEMZ6v8UJIMv4WxMGMQrvFw48v5dtnDjJ1JKoCMr9tnyei5sk_KVjetud6LGRB1s6Uavh3AJZYyzlMb1QG298W-Gl-JLGuhFVNd7nH1wwM00G53drVt7290G_JLz9N2_6r2fmn8'></script><script nonce="{{nonce}}">
+            {{!-- Change document class from no-js to js so we can detect this in css --}}
+            document.documentElement.className = document.documentElement.className.replace('no-js', 'js'); 
+        </script>
+
+        {{> components/common/polyfill-script }}
+        <script nonce="{{nonce}}">window.consentManagerTranslations = `{{{langJson 'consent_manager'}}}`;</script>
+
+        {{!-- Load Lazysizes script ASAP so images will appear --}}
+        <script nonce="{{nonce}}">
+            {{!-- Only load visible elements until the onload event fires, after which preload nearby elements. --}}
+            window.lazySizesConfig = window.lazySizesConfig || {};
+            window.lazySizesConfig.loadMode = 1;
+        </script>
+        <script async src="{{cdn 'assets/dist/theme-bundle.head_async.js' resourceHint='preload' as='script'}}"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+        
+        {{getFontsCollection font-display='swap'}}
+
+        <!--<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick.min.css" />-->
+        <!--<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick-theme.min.css" />-->
+        <!--<script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick.min.js"></script>-->
+        
+        <!--<script async src="{{cdn 'assets/dist/theme-bundle.font.js' resourceHint='preload' as='script'}}"></script>-->
+        <!--<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200;300;400;500;700&display=swap" rel="stylesheet">-->
+        <!--<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap" rel="stylesheet">-->
+        <!--<link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500;1,600;1,700;1,800&display=swap" rel="stylesheet">-->
+        <!--<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">-->
+        <!--<link href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">-->
+       		
+		<!--<link rel="stylesheet" href="https://site-assets.fontawesome.com/releases/v6.7.2/css/all.css">-->
+		<!--<link rel="stylesheet" href="https://site-assets.fontawesome.com/releases/v6.7.2/css/sharp-solid.css" />-->
+		<!--<link rel="stylesheet" href="https://site-assets.fontawesome.com/releases/v6.7.2/css/sharp-regular.css"  />-->
+		<!--<link rel="stylesheet" href="https://site-assets.fontawesome.com/releases/v6.7.2/css/sharp-light.css" />-->
+		<!--<link rel="stylesheet" href="https://site-assets.fontawesome.com/releases/v6.7.2/css/duotone.css" />-->
+		<!--<link rel="stylesheet" href="https://site-assets.fontawesome.com/releases/v6.7.2/css/brands.css" />-->
+		
+		<!-- SLICK CAROUSEL CSS -->
+        <link rel="stylesheet"
+              href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick.min.css"
+              media="print"
+              onload="this.media='all'">
+        
+        <link rel="stylesheet"
+              href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick-theme.min.css"
+              media="print"
+              onload="this.media='all'">
+        
+        <!-- SLICK JAVASCRIPT -->
+        <script defer
+                src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick.min.js"></script>
+        
+        <!-- BIGCOMMERCE FONT BUNDLE - ALREADY ASYNC -->
+        <script async
+                src="{{cdn 'assets/dist/theme-bundle.font.js' resourceHint='preload' as='script'}}"></script>
+        
+        <!-- GOOGLE FONTS -->
+        <link rel="stylesheet"
+              href="https://fonts.googleapis.com/css2?family=Oswald:wght@200;300;400;500;700&display=swap"
+              media="print"
+              onload="this.media='all'">
+        
+        <link rel="stylesheet"
+              href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap"
+              media="print"
+              onload="this.media='all'">
+        
+        <link rel="stylesheet"
+              href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500;1,600;1,700;1,800&display=swap"
+              media="print"
+              onload="this.media='all'">
+        
+        <link rel="stylesheet"
+              href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap"
+              media="print"
+              onload="this.media='all'">
+        
+        <link rel="stylesheet"
+              href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap"
+              media="print"
+              onload="this.media='all'">
+        
+        <!-- FONT AWESOME -->
+        <link rel="stylesheet"
+              href="https://site-assets.fontawesome.com/releases/v6.7.2/css/all.css"
+              media="print"
+              onload="this.media='all'">
+        
+        <link rel="stylesheet"
+              href="https://site-assets.fontawesome.com/releases/v6.7.2/css/sharp-solid.css"
+              media="print"
+              onload="this.media='all'">
+        
+        <link rel="stylesheet"
+              href="https://site-assets.fontawesome.com/releases/v6.7.2/css/sharp-regular.css"
+              media="print"
+              onload="this.media='all'">
+        
+        <link rel="stylesheet"
+              href="https://site-assets.fontawesome.com/releases/v6.7.2/css/sharp-light.css"
+              media="print"
+              onload="this.media='all'">
+        
+        <link rel="stylesheet"
+              href="https://site-assets.fontawesome.com/releases/v6.7.2/css/duotone.css"
+              media="print"
+              onload="this.media='all'">
+        
+        <link rel="stylesheet"
+              href="https://site-assets.fontawesome.com/releases/v6.7.2/css/brands.css"
+              media="print"
+              onload="this.media='all'">
+       
+        {{!-- 
+            {{{stylesheet '/assets/css/theme.css'}}}
+            <!--Custom Style -->
+            {{{stylesheet '/assets/css/jotform.css'}}}
+            {{{stylesheet '/assets/css/custom.css'}}}
+            {{{stylesheet '/assets/css/innerpage.css'}}}
+        --}}
+        
+        <!-- THEME CSS -->
+        {{!-- Foundation reads CSS metadata during bootstrap; this sheet must be ready first. --}}
+        {{{stylesheet '/assets/css/theme.css'}}}
+        
+        <!-- JOTFORM CSS -->
+        {{{stylesheet '/assets/css/jotform.css' media="print" onload="this.media='all'"}}}
+        
+        <!-- CUSTOM CSS -->
+        {{{stylesheet '/assets/css/custom.css' media="print" onload="this.media='all'"}}}
+        
+        <!-- INNERPAGE CSS -->
+        {{{stylesheet '/assets/css/innerpage.css' media="print" onload="this.media='all'"}}}
+        
+        <!-- FALLBACK WHEN JAVASCRIPT IS DISABLED -->
+        <noscript>
+            {{{stylesheet '/assets/css/theme.css'}}}
+            {{{stylesheet '/assets/css/jotform.css'}}}
+            {{{stylesheet '/assets/css/custom.css'}}}
+            {{{stylesheet '/assets/css/innerpage.css'}}}
+        </noscript>
+        
+        
+        
+        {{#if page.title '==' 'Contact Us'}}
+        <style>
+            ol.breadcrumbs li:nth-child(2), ol.breadcrumbs li:nth-child(3) {
+                display: none;
+            }
+        </style>
+        {{/if}}
+        {{{head.scripts}}}
+
+        {{~inject 'zoomSize' theme_settings.zoom_size}}
+        {{~inject 'productSize' theme_settings.product_size}}
+        {{~inject 'genericError' (lang 'common.generic_error')}}
+        {{~inject 'urls' urls}}
+        {{~inject 'secureBaseUrl' settings.secure_base_url}}
+        {{~inject 'cartId' cart_id}}
+        {{~inject 'template' template}}
+        {{~inject 'validationDictionaryJSON' (langJson 'validation_messages')}}
+        {{~inject 'validationFallbackDictionaryJSON' (langJson 'validation_fallback_messages')}}
+        {{~inject 'validationDefaultDictionaryJSON' (langJson 'validation_default_messages')}}
+        {{~inject 'carouselArrowAndDotAriaLabel' (lang 'carousel.arrow_and_dot_aria_label')}}
+        {{~inject 'carouselActiveDotAriaLabel' (lang 'carousel.active_dot_aria_label')}}
+        {{~inject 'carouselContentAnnounceMessage' (lang 'carousel.content_announce_message')}}
+        <!--inject secret-->
+        {{inject 'secretToken' settings.storefront_api.token }}
+        <style>
+            .card-title > a, 
+            .custom-featured-home .card-title > a {
+                overflow: hidden;
+                text-overflow: ellipsis;
+                display: -webkit-box;
+                -webkit-line-clamp: 2;
+                -webkit-box-orient: vertical;
+                font-weight: 600;
+            }
+
+            div#product-listing-container .card-title > a {
+                display: -webkit-box;
+                -webkit-line-clamp: 2;
+                -webkit-box-orient: vertical;
+            }
+        </style>
+    </head>
+    <body class="style-{{ theme_settings.gb-theme-style }} {{#if template '==' 'pages/home'}}homepage{{/if}} {{ page_type }}-cs">
+        <svg data-src="{{cdn 'img/icon-sprite.svg'}} -" class="icons-svg-sprite" aria-hidden="true" focusable="false" role="presentation"></svg>
+
+        <!--
+        <div class="jotform-modal-wrap" style="display: none;">
+            <div class="modal-overlay modal-toggle"></div>
+            <div class="modal-wrapper modal-transition">
+                <div class="modal-header">
+                    <button class="modal-close modal-toggle"><svg class="icon-close icon" viewBox="0 0 32 32"><use xlink:href="#icon-close"></use></svg></button>
+                </div>
+                <div class="modal-body">
+                    <div class="modal-content">
+                    </div>
+                </div>
+            </div>    
+        </div>
+        -->
+
+        {{> components/gordonbyte/header }}
+        {{> components/gordonbyte/common/body }}
+        {{> components/gordonbyte/footer }}
+
+        <script nonce="{{nonce}}">window.__webpack_public_path__ = "{{cdn 'assets/dist/'}}";</script>
+        <script nonce="{{nonce}}">
+            {{!-- Exported in app.js --}}
+            function onThemeBundleMain() {
+                window.stencilBootstrap("{{page_type}}", {{jsContext}}).load();
+            }
+        </script> 
+        <script async defer src="{{cdn 'assets/dist/theme-bundle.main.js' resourceHint='preload' as='script'}}" onload="onThemeBundleMain()"></script>
+
+        <!--<script src="https://code.jquery.com/jquery-3.7.0.min.js" integrity="sha256-2Pmvv0kuTBOenSvLm6bvfBSSHrUJ+3A7x6P5Ebd07/g=" crossorigin="anonymous"></script>-->
+
+        {{> aoc-custom/components/js/footer-scripts }}
+        
+        {{{footer.scripts}}}
+    </body>
+</html>

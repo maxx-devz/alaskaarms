@@ -1,0 +1,364 @@
+---
+category:
+    shop_by_price: true
+    products:
+        limit: {{theme_settings.categorypage_products_per_page}}
+products:
+    new:
+        limit: 50
+    featured:
+        limit: 50
+    top_sellers:
+        limit: 50
+blog:
+    recent_posts:
+        limit: 1
+---
+
+{{inject "categoryProductsPerPage" theme_settings.categorypage_products_per_page}}
+{{#partial "head"}}
+    {{#if pagination.category.previous}}
+        <link rel="prev" href="{{pagination.category.previous}}">
+    {{/if}}
+    {{#if pagination.category.next}}
+        <link rel="next" href="{{pagination.category.next}}">
+    {{/if}}
+{{/partial}}
+
+{{#unless category.products}}
+ <meta name="robots" content="noindex, follow">
+{{/unless}}
+
+
+{{#partial "page"}}
+
+{{> aoc-custom/components/common/breadcrumbs breadcrumbs=breadcrumbs}}
+<!-- {{> components/common/breadcrumbs breadcrumbs=breadcrumbs }} -->
+
+{{#unless theme_settings.hide_category_page_heading }}
+    <!-- <h1 class="page-heading">{{category.name}}</h1> -->
+    {{{region name="category_below_header"}}}
+{{/unless}}
+
+{{{category.description}}}
+
+<div class="page" style="border-bottom: 1px solid #ADADAD;">
+
+    {{#if category.faceted_search_enabled}}
+        <aside class="page-sidebar" id="faceted-search-container">
+            {{> components/category/sidebar}}
+        </aside>
+    {{else if category.subcategories}}
+        <aside class="page-sidebar" id="faceted-search-container">
+            {{> components/category/sidebar}}
+        </aside>
+    {{else if category.shop_by_price}}
+        {{#if theme_settings.shop_by_price_visibility}}
+             <aside class="page-sidebar" id="faceted-search-container">
+                {{> components/category/sidebar}}
+            </aside>
+        {{/if}}
+    {{/if}}
+
+    <div class="page-content" id="product-listing-container">
+        
+        {{#if category.image}}
+            {{> components/common/responsive-img
+                image=category.image
+                fallback_size=theme_settings.zoom_size
+                lazyload=theme_settings.lazyload_mode
+                class="category-header-image"
+                otherAttributes='fetchpriority="high" decoding="async"'
+            }}
+        {{/if}}
+        
+        {{> components/gordonbyte/category/product-listing}}
+
+        {{{region name="category_below_content"}}}
+
+    </div>
+
+</div>
+{{#if category.name '==' "Ruger Scope Rings"}}
+    <div class="ruger-scope-category-footer">
+        <h2>Ruger Scope Rings</h2>
+        <span class="ruger-content-description">One of our most popular offerings for an iconic line of firearms, our scope rings are manufactured in house by owner of Alaska Arms, Morris Melani. <br/><br/> <a class="ruger-text-concat" onclick="document.getElementById('title').scrollIntoView({ behavior: 'smooth'});" style="color: blue;">Click to see more >></a> 
+        </span>
+    </div>
+{{/if}}
+
+{{#if category.name '==' "M77"}}
+    <div class="ruger-scope-category-footer">
+        <h2>Alaska Arms Scope Rings</h2>
+        <span class="ruger-content-description">Enhance the performance of your hunting rifle with Alaska Arms' Quick Detach scope rings, precision-machined to fit the unique integral base system of the Ruger M77. These specialized scope mounts/scope rings offer a rugged, low-profile mounting solution that ensures a guaranteed return to zero, allowing you to remove and reattach your optic instantly without losing accuracy. 
+            <!-- <br/><br/>  -->
+            <!-- <a class="ruger-text-concat" onclick="document.getElementById('title').scrollIntoView({ behavior: 'smooth'});" style="color: blue;">
+                Click to see more >>
+            </a>  -->
+        </span>
+    </div>
+{{/if}}
+
+
+{{#if category.name '==' "M77 Mark II"}}
+    <div class="ruger-scope-category-footer">
+        <h2>Alaska Arms Scope Rings for Ruger M77 Mark II Rifles</h2>
+        <span class="m77-content-description">Maximize the versatility of your Ruger M77 Mark II with Alaska Arms' Scope rings. Engineered to mate perfectly with the rifle's signature integral scope mounts, our rings ensure a rock-solid connection and a guaranteed return to zero, allowing you to remove your optic for maintenance or travel without losing accuracy. 
+            <br/><br/> 
+            <a class="m77-text-concat" onclick="document.getElementById('title').scrollIntoView({ behavior: 'smooth'});" style="color: blue;">
+                Click to see more >>
+            </a> 
+        </span>
+    </div>
+{{/if}}
+
+{{#if category.name '==' "98 MAUSER TRIGGER"}}
+<div class="ruger-scope-category-footer mauser-footer">
+    <h2>98 Mauser Trigger</h2>
+    <p class="title-description">Upgrade Your Rifle with a Mauser 98 Trigger</p>
+    <p>At Alaska Arms LLC, we take pride in providing shooters with the highest quality components to elevate their firearms' 
+    performance. Our Mauser 98 triggers are expertly crafted in the renowned Model 70 style, offering precision,
+    reliability, and durability that serious shooters demand. Whether you're a seasoned marksman, a hunter, or a firearm
+    enthusiast, our triggers are designed to optimize your shooting experience.
+   </p>
+   <a class="mauser-text-concat" id="mauser-text-concat"
+    style="color: blue;">Click to see more >></a>
+   <div class="mauser-text-container"></div>
+</div>
+{{/if}}
+
+{{#if category.name '==' "CZ Scope Rings"}}
+    <div class="cz-scope-category-footer">
+        <div class="cz-detail-contents-container">
+            <h2 class="title-heading">OUR {{category.name}}</h2>
+            <p>
+                We manufacture our CZ scope rings to some of the highest tolerances in the industry. Our quick 
+                detachable scope rings, superior to factory scope rings, include enhanced functionality of instant 
+                access to the iron sights, the preferred choice of professional and dangerous game hunters 
+                worldwide. Our rings are rugged, high-quality, and fit on nearly any rifle, right- or left-handed models 
+                included.
+            </p>
+            <p>
+                We manufacture all of our quick detachable CZ scope rings here in the United States. All of our 
+                products are certified made in Alaska and come with a guaranteed return to zero. So if you are 
+                looking to customize your rifle with the most effective scope rings on the market, this is the 
+                product.
+            </p>
+            <p>
+                Scroll down to browse our selection of scope rings, and contact us if you have any questions.
+            </p>
+        </div>
+        <div class="cz-img-container">
+            <img src="https://cdn11.bigcommerce.com/s-ss0jklq92t/images/stencil/960w/products/223/640/CZSCOPERING-1inH-L-lever__21790.1656309660.jpg?c=1" class="cz-img" />
+        </div>
+    </div> 
+{{/if}}
+
+{{#if category.name '==' "1 inch"}}
+    <div class="ruger-scope-category-footer">
+        <h2>Alaska Arms Scope Rings</h2>
+        <span class="oneinch-content-description">Optimize your classic hunting rig with Alaska Arms' 1-inch Quick Detach scope rings, custom-engineered for the Ruger M77. These rings are designed to seamlessly integrate with the M77's proprietary integral bases, offering a lightweight and low-profile mounting solution that is perfect for traditional 1-inch tube scopes often preferred for their balance and streamlined aesthetics in the field.
+            <br/><br/> 
+            <a class="oneinch-text-concat" style="color: blue; cursor: pointer;">
+                Click to see more >>
+            </a> 
+        </span>
+    </div>
+{{/if}}
+
+{{#if category.name '==' "30mm"}}
+    <div class="ruger-scope-category-footer">
+        <h2>Alaska Arms Scope Rings</h2>
+        <span class="thirtymm-content-description">Alaska Arms' 30mm Quick Detach scope rings, precision-machined for the Ruger M77 is designed to accommodate the larger tubes of high-performance scopes, these rings provide the structural integrity and surface area needed to hold heavy, variable-power optics securely under significant recoil.
+            <br/><br/> 
+            <a class="thirtymm-text-concat" style="color: blue; cursor: pointer;">
+                Click to see more >>
+            </a> 
+        </span>
+    </div>
+{{/if}}
+
+{{#if category.name '==' "Ruger Hawkeye African"}}
+    <div class="ruger-scope-category-footer">
+        <h2>Alaska Arms Scope Rings for Ruger Hawkeye African Models</h2>
+        <span class="hawkeye-content-description">Unlock the full potential of your Ruger Hawkeye African with Alaska Arms' Quick Detach scope rings. Designed for dangerous hunting scenarios where versatility is vital, our QD rings allow you to instantly remove your optic to utilize the rifle's factory open sights, all while guaranteeing a precise return to zero upon reinstallation.
+            <br/><br/> 
+            <a class="hawkeye-text-concat" style="color: blue; cursor: pointer;">
+                Click to see more >>
+            </a> 
+        </span>
+    </div>
+{{/if}}
+
+{{#if category.name '==' "Ruger Hawkeye Alaskan"}}
+    <div class="ruger-scope-category-footer">
+        <h2>Alaska Arms Scope Rings for Ruger Hawkeye Alaskan Models</h2>
+        <span class="hawkeyealaskan-content-description">Equip your Ruger Hawkeye Alaskan with Alaska Arms' Quick Detach scope rings, engineered to withstand the harshest environments and heaviest recoil. Our rings attach directly to the integral receiver mounts, providing a secure, low-profile fit that guarantees return-to-zero accuracy, essential for rapidly switching between your scope and iron sights in unpredictable conditions.
+            <br/><br/> 
+            <a class="hawkeyealaskan-text-concat" style="color: blue; cursor: pointer;">
+                Click to see more >>
+            </a> 
+        </span>
+    </div>
+{{/if}}
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+            const text_toggle_mauser = document.querySelector('.mauser-text-concat');
+
+            if (text_toggle_mauser) {
+                text_toggle_mauser.addEventListener('click', () => {
+                    text_toggle_mauser.style.display = "none";
+                    const mauser_text_container = document.querySelector('.mauser-text-container');
+                    mauser_text_container.innerHTML += `
+                     <span class="ruger-content-description">
+         Why Choose a Mauser 98 Trigger from Alaska Arms LLC?
+        </span>
+    
+        <p>
+         The Mauser 98 rifle is celebrated for its legendary strength and versatility. By upgrading to our Model 70 style
+         trigger, you can significantly improve accuracy and control. These triggers are engineered to deliver a crisp, clean
+         break with minimal creep, ensuring consistency shot after shot.
+        </p>
+
+        <p>Key features of our Mauser 98 triggers include:</p>
+        <ul>
+         <li>Durable Construction: Built with heat treated A-2 tool steel and hand fit.</li>
+         <li>Enhanced Performance: Smooth and crisp trigger pull for improved accuracy.</li>
+         <li>Ease of Installation: Must be installed by a competent Gunsmith. Fitting is required.</li>
+        <li>Safety Features: Uses the Two or Three position Winchester style bolt shroud safety on the rifle found on most 98 Mauser
+        rifles.
+        </li>
+        </ul>
+
+        <span class="ruger-content-description">
+            Trusted Craftsmanship from Alaska Arms LLC
+        </span>
+        <p>
+            As a trusted provider of firearm components, Alaska Arms LLC is dedicated to delivering products that meet the highest
+            standards of quality. Our Mauser 98 triggers are carefully crafted by experts who understand the importance of precision
+            in every shot. Whether you are upgrading your hunting rifle or building a custom firearm, our triggers are the perfect
+            choice.
+            Explore our collection today and experience the difference a high-quality trigger can make in your shooting. With Alaska
+            Arms LLC, you can trust that your investment will lead to improved performance and greater confidence in the field.
+
+        </p>`;
+            });}
+
+            const text_toggle = document.querySelector('.ruger-text-concat');
+
+            if (text_toggle) {
+                text_toggle.addEventListener('click', () => {
+                    const ruger_text_container = document.querySelector('.ruger-content-description');
+                    text_toggle.style.display = 'none';
+                    ruger_text_container.innerHTML += `Morris has been designing and crafting our rings for well over two decades now. Machined from solid billet stock, they’re as elegant as they are rugged. Rings are manufactured to fit Ruger’s proprietary dovetail on the firearm receiver and closely follow factory specs for a rock-solid mounting platform to ease scope installation and performance. The 90-degree throw levers can be purchased for right- or left-handed shooters and ensure a uniform locking pressure when engaged, time after time. Simply turn the levers another 90-degrees to detach the scope. Buyers can rest assured in their investment as all moving parts are heat treated and rings are backed by a lifetime warranty.
+         <br/>
+         <br/>
+         We pride ourselves on our customer service and detail-oriented authenticity. Professional hunters, guides, and outdoor writers count on our items for their hunts of a lifetime around the world; order a set today or call Morris himself and see why industry experts choose our products time and time again.`;
+                });
+            }
+        });
+
+        const text_toggle_m77 = document.querySelector('.m77-text-concat');
+
+        if (text_toggle_m77) {
+            text_toggle_m77.addEventListener('click', () => {
+                const m77_text_container = document.querySelector('.m77-content-description');
+                text_toggle_m77.style.display = 'none';
+                m77_text_container.innerHTML += `Produced from 1989 to 2013, the M77 Mark II is a legendary workhorse known for its Mauser-style controlled-round feed, three-position safety, and cold hammer-forged barrel. Whether you field a stainless "All-Weather" model, a heavy "Safari" magnum, or a compact hunting version, our rings offer the rugged reliability and low-profile fit that this classic rifle deserves.`;
+            });
+        }
+
+        const text_toggle_oneinch = document.querySelector('.oneinch-text-concat');
+        if (text_toggle_oneinch) {
+            text_toggle_oneinch.addEventListener('click', () => {
+                const oneinch_text_container = document.querySelector('.oneinch-content-description');
+                text_toggle_oneinch.style.display = 'none';
+                oneinch_text_container.innerHTML += `While many modern shooters gravitate towards larger tubes, the 1-inch scope remains a favorite for general-purpose hunting due to its lighter weight and compact size. Our QD rings ensure that your scope holds zero through rugged use and recoil, while allowing you the flexibility to detach the optic instantly for transport or to use iron sights. Secure your scope with rings that match the legendary durability of your Ruger M77.
+`;
+            });
+        }
+
+        // 30mm
+        const text_toggle_thirtymm = document.querySelector('.thirtymm-text-concat');
+        if (text_toggle_thirtymm) {
+            text_toggle_thirtymm.addEventListener('click', () => {
+                const thirtymm_text_container = document.querySelector('.thirtymm-content-description');
+                text_toggle_thirtymm.style.display = 'none';
+                thirtymm_text_container.innerHTML += `30mm scope tubes are the standard for long-range and low-light hunting, offering increased internal adjustment travel and often brighter images. Our QD rings allow you to mount these advanced optics to your M77's integral bases with confidence, ensuring a guaranteed return to zero.`;
+            });
+        }
+
+        const text_toggle_hawkeye = document.querySelector('.hawkeye-text-concat');
+        if (text_toggle_hawkeye) {
+            text_toggle_hawkeye.addEventListener('click', () => {
+                const hawkeye_text_container = document.querySelector('.hawkeye-content-description');
+                text_toggle_hawkeye.style.display = 'none';
+                hawkeye_text_container.innerHTML += `The Ruger Hawkeye African is a purpose-built bolt-action rifle featuring a non-rotating, Mauser-type controlled round feed extractor for absolute reliability. It comes equipped with a windage-adjustable shallow V-notch rear sight and a large white bead front sight, making it the perfect platform for quick-detach mounts that offer immediate access to iron sights in close quarters.`;
+            });
+        }
+
+        // Ruger Hawkeye Alaskan
+        const text_toggle_hawkeyealaskan = document.querySelector('.hawkeyealaskan-text-concat');
+        if (text_toggle_hawkeyealaskan) {
+            text_toggle_hawkeyealaskan.addEventListener('click', () => {
+                const hawkeyealaskan_text_container = document.querySelector('.hawkeyealaskan-content-description');
+                text_toggle_hawkeyealaskan.style.display = 'none';
+                hawkeyealaskan_text_container.innerHTML += `The Ruger Hawkeye Alaskan is a serious rifle for serious adventures, built with a stainless steel receiver and a Hogue® OverMolded® stock to endure the elements. Featuring a non-rotating, Mauser-type controlled round feed extractor and a fixed blade rear sight with a white bead front sight, it demands a mounting system that is just as tough and reliable as the rifle itself.
+`;
+            });
+        }
+ 
+</script>
+
+<script>
+    (function () {
+        'use strict';
+    
+        function fixProductCardHeadings() {
+            document.querySelectorAll('article.card h3.card-title').forEach(function (heading) {
+                const newHeading = document.createElement('h2');
+    
+                // Copy existing attributes/classes.
+                Array.from(heading.attributes).forEach(function (attr) {
+                    newHeading.setAttribute(attr.name, attr.value);
+                });
+    
+                // Move existing content into the new heading.
+                while (heading.firstChild) {
+                    newHeading.appendChild(heading.firstChild);
+                }
+    
+                heading.replaceWith(newHeading);
+            });
+        }
+    
+        function init() {
+            fixProductCardHeadings();
+    
+            const observer = new MutationObserver(function (mutations) {
+                const hasNewContent = mutations.some(function (mutation) {
+                    return mutation.addedNodes.length > 0;
+                });
+    
+                if (hasNewContent) {
+                    fixProductCardHeadings();
+                }
+            });
+    
+            observer.observe(document.body, {
+                childList: true,
+                subtree: true
+            });
+        }
+    
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', init);
+        } else {
+            init();
+        }
+    })();
+</script> 
+
+{{/partial}}
+{{> layout/base}} 

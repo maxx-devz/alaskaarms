@@ -1,0 +1,144 @@
+.shipping-banner {
+  background-image: url("https://cdn11.bigcommerce.com/s-ss0jklq92t/images/stencil/original/image-manager/group-484-2x.png?t=1762234886") !important;
+}
+
+.contact-us-section {
+  background: #315825;
+  text-align: center;
+  padding: 3rem;
+  min-height: 250px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  h2,
+  p,
+  a {
+    color: white !important;
+  }
+}
+
+.contact-us-section h2,
+.contact-us-section p {
+  margin-bottom: 0.5rem !important;
+}
+
+.contact-us-section a {
+  background-color: white;
+  color: #315825 !important;
+  border-radius: 50px;
+  padding: 10px 20px;
+  position: relative;
+  display: inline-block;
+  font-family: "Oswald", sans-serif;
+  font-weight: bold;
+  text-transform: uppercase;
+  margin-top: 10px;
+  transition: 0.2s all ease-out;
+  border: 1px solid white;
+
+  &:hover {
+    background: transparent;
+    color: white !important;
+  }
+}
+
+.shipping-banner,
+.contact-us-section {
+  width: 99.5vw;
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+}
+
+.innerpage-banner.shipping-banner h1.page-heading {
+  font-size: 4rem;
+  line-height: normal;
+  margin: 0;
+  transform: none;
+  font-weight: bold;
+  font-family: "Oswald", sans-serif !important;
+}
+
+.shipping-returns {
+  margin: 0;
+  padding-top: 2rem;
+}
+
+.shipping-returns h2 {
+  font-family: "Oswald", sans-serif !important;
+  text-transform: uppercase;
+  font-weight: bold;
+  font-size: 2.3rem;
+  margin: 0;
+  color: #222222;
+  flex: 1 1 20%;
+}
+
+.shipping-returns .container p,
+.contact-us-section p {
+  font-family: "Roboto", sans-serif;
+  font-size: 18px;
+  color: #666666;
+  margin-bottom: 2.5rem;
+
+  &:last-of-type {
+    margin-bottom: 0;
+  }
+}
+
+.shipping-returns .text {
+  border-left: 2px solid #0d6c0a;
+  flex: 1 1 95%;
+  padding-left: 2rem;
+}
+
+.shipping-returns .inner-container .container {
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-start;
+  padding: 0;
+  margin: 4rem 0;
+
+  &:last-of-type {
+    margin-top: 7rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .shipping-banner,
+  .contact-us-section {
+    width: 100vw;
+  }
+}
+
+@media (max-width: 810px) {
+  .shipping-returns .text {
+    margin-left: 2rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .shipping-banner h1 {
+    font-size: 2.5rem;
+  }
+
+  .shipping-returns .inner-container .container {
+    flex-direction: column;
+    margin: 2rem 0;
+
+    &:last-of-type {
+      margin-top: 5rem;
+    }
+  }
+
+  .shipping-returns h2 {
+    margin-bottom: 2rem;
+  }
+
+  .shipping-returns .text {
+    margin-left: 0;
+  }
+}

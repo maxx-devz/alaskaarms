@@ -1,0 +1,128 @@
+{{#if reviews.total}}
+    <section class="toggle productReviews" id="product-reviews" data-product-reviews>
+        <h4 class="toggle-title">
+            Reviews
+            <a class="toggleLink is-open" data-collapsible href="#productReviews-content">
+                <span class="toggleLink-text toggleLink-text--on">
+                    Hide Reviews
+                </span>
+                <span class="toggleLink-text toggleLink-text--off">
+                    Show Reviews
+                </span>
+            </a>
+        </h4>
+        <div class="toggle-content is-open" id="productReviews-content">
+            <section
+                class="productCarousel product-pdp"
+                data-list-name="test-carousel"
+                data-slick='{
+                    "infinite": false,
+                    "mobileFirst": true,
+                    "slidesToShow": 1,
+                    "slidesToScroll": 1,
+                    "slide": "[data-product-slide]",
+                    "responsive": [
+                        {
+                            "breakpoint": 550,
+                            "settings": {
+                                "slidesToShow": 1,
+                                "slidesToScroll": 1
+                            }
+                        },
+                        {
+                            "breakpoint": 800,
+                            "settings": {
+                                "slidesToShow": 1,
+                                "slidesToScroll": 1
+                            }
+                        }
+                    ]
+                }'
+            >
+                {{#each reviews.list}}
+                    <div class="productCarousel-slide" data-product-slide>
+                        <article>
+                            <header>
+                                <span class="productReview-rating rating--small">
+                                    <div class="start-and-rating-container">
+                                        <span class="star-count"></span>{{> components/products/ratings rating=rating}}
+                                    </div>
+                                    <span class="productReview-ratingNumber">{{ rating }}</span>
+                                </span>
+                            </header>
+                                <p class="productReview-body">{{{ sanitize text }}}</p>
+                                <!-- <h5 class="productReview-title">{{{ sanitize title }}}</h5> -->
+                                {{#if name}}
+                                    <p class="productReview-author">
+                                        <!-- {{{lang 'products.reviews.post_on_by' date=date name=(sanitize name) }}} -->
+                                        {{name}} <span><img src="https://cdn11.bigcommerce.com/s-ss0jklq92t/images/stencil/original/image-manager/verified-user-24dp-1f1f1f-fill1-wght400-grad0-opsz24-2x.png?t=1776149167"/> Verified Customer</span>
+                                    </p>
+                                {{else}}
+                                    <p class="productReview-author">
+                                        {{lang 'products.reviews.post_on_by' date=date name=(lang 'products.reviews.anonymous_poster')}}
+                                    </p>
+                                {{/if}}
+                        </article>
+                    </div>
+                {{/each}}
+            </section>
+            <!-- <ul class="productReviews-list" id="productReviews-list">
+                {{#each reviews.list}}
+                    <li class="productReview">
+                        <article>
+                            <header>
+                                <span class="productReview-rating rating--small">
+                                    {{> components/products/ratings rating=rating}}
+                                    <span class="productReview-ratingNumber">{{ rating }}</span>
+                                </span>
+                                <h5 class="productReview-title">{{{ sanitize title }}}</h5>
+                                {{#if name}}
+                                    <p class="productReview-author">
+                                        {{{lang 'products.reviews.post_on_by' date=date name=(sanitize name) }}}
+                                    </p>
+                                {{else}}
+                                    <p class="productReview-author">
+                                        {{lang 'products.reviews.post_on_by' date=date name=(lang 'products.reviews.anonymous_poster')}}
+                                    </p>
+                                {{/if}}
+                            </header>
+                            <p class="productReview-body">{{{ sanitize text }}}</p>
+                        </article>
+                    </li>
+                {{/each}}
+            </ul>
+            {{> components/common/paginator pagination.reviews reload=true}} -->
+        </div>
+    </section>
+{{else}}
+    <section class="toggle productReviews" id="product-reviews" data-product-reviews>
+        <h4 class="toggle-title">
+            Reviews
+            <a class="toggleLink is-open" data-collapsible href="#productReviews-content">
+                <span class="toggleLink-text toggleLink-text--on">
+                    Hide Reviews
+                </span>
+                <span class="toggleLink-text toggleLink-text--off">
+                    Show Reviews
+                </span>
+            </a>
+        </h4>
+        <div class="toggle-content is-open productReviews-content-zero" id="productReviews-content">
+            <p>No reviews yet.</p>
+        </div>
+    </section>
+{{/if}}
+
+<script>
+document.querySelectorAll('.productReview-rating').forEach(function(ratingEl) {
+    const ratingNumber = ratingEl.querySelector('.productReview-ratingNumber');
+    const starCountEl = ratingEl.querySelector('.star-count');
+
+    if (!ratingNumber || !starCountEl) return;
+
+    const value = parseFloat(ratingNumber.textContent.trim());
+    if (!isNaN(value)) {
+        starCountEl.textContent = value.toFixed(1);
+    }
+});
+</script>

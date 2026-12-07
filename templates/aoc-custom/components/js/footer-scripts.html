@@ -1,0 +1,2571 @@
+<script type='text/javascript' src='https://bc-stencil-production.s3.amazonaws.com/obk_5OjFKrSEfrS9cL_QhVch4_hsoOq05ZVT6-RAg_hwkLuK-JB51FrkQTP1fESLAxjzxQ26ad4lKsNfaTjnAmBDgFcS9KYv16lXZCqdH4JEjGTwwy2lSkm_AWct95SANpweJGEJ4-l-WFEMEKt7xIkhhCtcccEjNvY8wlZ9WsHyldaIMUvg1vcjBrYD575fA09CA2d9YkSZNwlJemxwpMInlYu_MhjuOcRhFBgSVYMiomHN24MWQFLyNmiF__Yri-2LO5EzQaiLEHKCyxZYWFzwgqyQ3AmZJ71HpUYViKuck9nHNtg4HL7KyzF9EoyAU_bsROCQm8lgteAUO0BHKheO3wyiLO1Hbm637EfRSBeKiDXpZ3ZxrkUjhnjPlC46gVuCVQtHbgjjzbP62MA1iOuwWc3FxTQhNmrcTWl586h8s5pVX7iSVh_wE_3Ea_HbNWL91jjQJUJXU3FhwIj50I2xCt7qwcXxfgN2296DbCZ2ZPmY5QxUzAybQxNz4eM9-pIq0rGZ7mIBS2YUM_7hHFdSq5nrbdVEiRwx0aH3g-ZyOTQd2CsdDcfpcpqfaAMOeWWrzJPCiPPmL-AaTwCaIQsoWSefGSZr82RTdO950ErNknfSWUu5rGxtMo2gucL20UY4UO135wtW2bg8YAWlQlG5TX9DN-enQgybCvNGAkx81oHbmFMUBY3UBC9HMoScE1sjlyAk0Fg9MDMgZ5u7YWkBvNMpKaeI6lTFVIf1ZhV5r5oMyLPQfOwHLvR3idv_GA'></script><script>
+    $( document ).ready(function() {
+        var prodName = $('.productView-title').text();
+        var frameURL = "https://form.jotform.com/232131629281047?typeA=" + prodName;
+
+        $('.jotform-modal-wrap .modal-body .modal-content').append('<iframe src="'+ frameURL +'"></iframe>')
+
+        if ( $('#product-listing-container')[0] ){
+            $('li.product').each(function() {
+                if ( $('#ctg-lists')[0] ){
+                    $('#ctg-lists:contains("Machine Services")').each(function() {
+                       $('.card-text-price').hide();
+                       $('.addtocart-btn').hide();
+                    });
+                }
+            });
+        } else {
+            if ( $('#ctg-lists')[0] ){
+                $('#ctg-lists:contains("Machine Services")').each(function() {
+                    $('section.productView-details.product-data').addClass('hasMachine')
+                    $('div#add-to-cart-wrapper').hide();
+                    $('form.form-wishlist').hide();
+                    $( '.productView-options' ).prepend( '<div class="jotForm-btn-wrap"><button class="main-btn jotForm-btn" id="requestQuoteBtn">Request a Quote</button></div>' );
+                    $('#productInnerPage .price').addClass('hidden');
+                });
+            } else {
+                // Do something if class does not exist
+            }
+
+            $('#requestQuoteBtn').on('click', function() {
+                $('.jotform-modal-wrap iframe input#input_3').val(prodName);
+                $('.jotform-modal-wrap').show();
+            });
+
+            $('.modal-close').on('click', function() {
+                $('.jotform-modal-wrap').hide();
+            })
+        }
+    });
+</script>
+<script>
+    $('.headerCenter .main-nav ul li').hover(function() {
+        $('ul.navPages-list.ShopSubMenu').removeClass('is-open');
+        $('ul.navPages-list.InstructionSubMenu').removeClass('is-open');
+        $('.headerCenter .main-nav ul li.shopDropdown a').removeClass('activePage');
+        $('.headerCenter .main-nav ul li.instDropdown a').removeClass('activePage');
+    });
+    $('.headerCenter .main-nav ul li.shopDropdown').hover(function() {
+        $('ul.navPages-list.InstructionSubMenu').removeClass('is-open');
+        $('ul.navPages-list.ShopSubMenu').addClass('is-open');
+        $('.headerCenter .main-nav ul li.shopDropdown a').addClass('activePage');
+
+        $('ul.navPages-list.ShopSubMenu').mouseleave(function(){
+            $(this).removeClass('is-open');
+            $('.headerCenter .main-nav ul li.shopDropdown a').removeClass('activePage');
+        });
+    });
+
+    $('.headerCenter .main-nav ul li.instDropdown').hover(function() {
+        $('ul.navPages-list.ShopSubMenu').removeClass('is-open');
+        $('ul.navPages-list.InstructionSubMenu').addClass('is-open');
+        $('.headerCenter .main-nav ul li.instDropdown a').addClass('activePage');
+
+        $('ul.navPages-list.InstructionSubMenu').mouseleave(function(){
+            $(this).removeClass('is-open');
+            $('.headerCenter .main-nav ul li.instDropdown a').removeClass('activePage');
+        });
+    });
+
+    $('.headerCenter .main-nav ul li.shopDropdown').click(function() {
+        $(this).parent().find('.navPage-subMenu').removeClass('is-open');
+        $(this).removeClass('is-open');
+        $(this).find('.navPages-action').removeClass('is-open');
+    });
+    $('.headerCenter .main-nav ul li.instDropdown').click(function() {
+        $(this).parent().find('.navPage-subMenu').removeClass('is-open');
+        $(this).removeClass('is-open');
+        $(this).find('.navPages-action').removeClass('is-open');
+    });
+
+</script>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const jsContext = JSON.parse({{ jsContext }});
+        const searchInput = document.querySelector("#search-blog");
+        const searchBtn = document.querySelector("#search-submit");
+        const searchResults = document.querySelector('.search-results')
+
+        if (searchInput && searchBtn) {
+            searchInput.addEventListener("input", function(){
+                if(searchInput.value.trim() === ""){
+                    searchResults.innerHTML = "";
+                    searchResults.style.opacity = "0";
+                }
+            })
+            searchBtn.addEventListener("click", function () {
+                const query = searchInput.value.trim(); // Capture the value when button is clicked
+                if (query !== "") {
+                   const gql = `
+                   query{
+                            site {
+                                content {
+                                blog {
+                                    posts(first: 50) {
+                                    edges {
+                                        node {
+                                        name
+                                        id
+                                        path
+                                        publishedDate{
+                                            utc
+                                        }
+                                        }
+                                    }
+                                    pageInfo{
+                                        hasNextPage
+                                        endCursor
+                                    }
+                                  }
+                                }
+                            }
+                        }
+                    }`;
+                    //fetch blogs
+                   fetch('/graphql', {
+                        method: "POST",
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': `Bearer ${jsContext.secretToken}`
+                        },
+                        xhrFields: {
+                            withCredentials: true,
+                        },
+                        body: JSON.stringify({ query: gql })
+                    })
+                   .then(response => response.json())
+                   .then(data => {
+                         try{
+                            searchResults.innerHTML = "";
+                             const filteredBlogs = data.data.site.content.blog.posts.edges.filter(post => {
+                                 return post.node.name.toLowerCase().includes(query.toLowerCase())
+                             })
+
+                             //insert results 
+                             // test if it has result
+                             if(filteredBlogs.length !== 0){
+                                 filteredBlogs.forEach((item) => {
+                                     searchResults.insertAdjacentHTML(
+                                         "beforeend",
+                                         `<a href="${item.node.path}">${item.node.name}</a>`
+                                     );
+                                     searchResults.style.opacity = "1"
+                                 })
+                            }else{
+                                searchResults.insertAdjacentHTML(
+                                     "beforeend",
+                                     `<a>No Result</a>`
+                                 );
+                                 searchResults.style.opacity = "1"
+                            }
+                         }catch(error){
+                             searchResults.innerHTML += "";
+                             searchResults.insertAdjacentHTML(
+                                 "beforeend",
+                                 `<a>No Result</a>`
+                             );
+                             searchResults.style.opacity = "1"
+                         }
+                        })
+                   .catch(error => {
+                    console.log('error')
+                     searchResults.insertAdjacentHTML(
+                           "beforeend",
+                           `<a>No Result</a>`
+                       );
+                       searchResults.style.opacity = "1"
+                   })
+                }
+            });
+        }
+    });
+</script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const paragraphs = document.querySelectorAll(".blog-post p")
+        const blogHeader = document.querySelector('.blog-header');
+
+        if (paragraphs.length > 0) {
+            //remove first p with img
+            for (let i = 0; i < paragraphs.length; i++) {
+                if (paragraphs[i].querySelector('img')) {
+                    paragraphs[i].remove();
+                    break;
+                }
+            }
+
+            console.log(paragraphs)
+
+            blogHeader.insertAdjacentHTML("afterend", paragraphs[0].outerHTML)
+            blogHeader.insertAdjacentHTML("afterend", paragraphs[1].outerHTML)
+
+            paragraphs[0].remove();
+            paragraphs[1].remove();
+
+        }
+    });
+</script>
+<script>
+  $(function () {
+    const reviewLink = $("#productReview_link");
+    const reviewContainer = $("#product-reviews");
+
+    if (reviewLink.length && reviewContainer.length) {
+      reviewLink.click((e) => {
+        e.preventDefault();
+        $([document.documentElement, document.body]).animate(
+          {
+            scrollTop: reviewContainer.offset().top - 100,
+          },
+          500
+        );
+      });
+    }
+  });
+</script>
+
+<script>
+    (function () {
+    'use strict';
+
+    const SLIDE_SELECTOR = '.slick-slide[aria-hidden]';
+
+    const FOCUSABLE_SELECTOR = [
+        'a[href]',
+        'area[href]',
+        'button',
+        'input:not([type="hidden"])',
+        'select',
+        'textarea',
+        'iframe',
+        'object',
+        'embed',
+        'summary',
+        '[contenteditable="true"]',
+        '[tabindex]'
+    ].join(',');
+
+    const ORIGINAL_TABINDEX = 'data-aoc-original-tabindex';
+
+    /**
+     * Remove an element from the keyboard tab order.
+     */
+    function disableFocus(element) {
+        // Don't overwrite a value we've already saved.
+        if (element.hasAttribute(ORIGINAL_TABINDEX)) {
+            return;
+        }
+
+        const currentTabindex = element.getAttribute('tabindex');
+
+        element.setAttribute(
+            ORIGINAL_TABINDEX,
+            currentTabindex === null ? '__none__' : currentTabindex
+        );
+
+        element.setAttribute('tabindex', '-1');
+    }
+
+    /**
+     * Restore the element's original tabindex.
+     */
+    function restoreFocus(element) {
+        if (!element.hasAttribute(ORIGINAL_TABINDEX)) {
+            return;
+        }
+
+        const originalTabindex = element.getAttribute(ORIGINAL_TABINDEX);
+
+        if (originalTabindex === '__none__') {
+            element.removeAttribute('tabindex');
+        } else {
+            element.setAttribute('tabindex', originalTabindex);
+        }
+
+        element.removeAttribute(ORIGINAL_TABINDEX);
+    }
+
+    /**
+     * Apply accessibility state to one Slick slide.
+     */
+    function updateSlide(slide) {
+        if (!slide || !slide.classList.contains('slick-slide')) {
+            return;
+        }
+
+        const isHidden = slide.getAttribute('aria-hidden') === 'true';
+
+        /*
+         * Slick slides can themselves be focusable.
+         *
+         * Example:
+         * <a class="slick-slide" tabindex="0" aria-hidden="true">
+         */
+        if (slide.matches(FOCUSABLE_SELECTOR)) {
+            if (isHidden) {
+                disableFocus(slide);
+            } else {
+                restoreFocus(slide);
+            }
+        }
+
+        /*
+         * Handle all naturally focusable elements inside the slide.
+         */
+        slide.querySelectorAll(FOCUSABLE_SELECTOR).forEach(function (element) {
+            if (isHidden) {
+                disableFocus(element);
+            } else {
+                restoreFocus(element);
+            }
+        });
+
+        /*
+         * "inert" provides an additional accessibility safeguard
+         * for hidden slides and their descendants.
+         */
+        if (isHidden) {
+            slide.setAttribute('inert', '');
+        } else {
+            slide.removeAttribute('inert');
+        }
+    }
+
+    /**
+     * Process every Slick slide currently on the page.
+     */
+    function updateAllSlides() {
+        document.querySelectorAll(SLIDE_SELECTOR).forEach(updateSlide);
+    }
+
+    /**
+     * Initial execution.
+     */
+    function init() {
+        updateAllSlides();
+
+        /*
+         * Slick dynamically changes aria-hidden and may generate
+         * cloned slides after page load.
+         */
+        const observer = new MutationObserver(function (mutations) {
+            mutations.forEach(function (mutation) {
+
+                // Slick changed a slide's aria-hidden value.
+                if (
+                    mutation.type === 'attributes' &&
+                    mutation.attributeName === 'aria-hidden' &&
+                    mutation.target.classList &&
+                    mutation.target.classList.contains('slick-slide')
+                ) {
+                    updateSlide(mutation.target);
+                }
+
+                // Slick inserted new/cloned slides.
+                if (mutation.type === 'childList') {
+                    mutation.addedNodes.forEach(function (node) {
+                        if (!(node instanceof Element)) {
+                            return;
+                        }
+
+                        if (
+                            node.classList &&
+                            node.classList.contains('slick-slide')
+                        ) {
+                            updateSlide(node);
+                        }
+
+                        node.querySelectorAll?.(SLIDE_SELECTOR).forEach(updateSlide);
+                    });
+                }
+            });
+        });
+
+        observer.observe(document.body, {
+            subtree: true,
+            childList: true,
+            attributes: true,
+            attributeFilter: ['aria-hidden']
+        });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+})();
+</script> 
+
+<script>
+(function () {
+    'use strict';
+
+    const TARGET_IDS = [
+        'navPage-videos',
+        'navPage-contact-us',
+        'navPage-machine-services'
+    ];
+
+    function fixDuplicateNavIds() {
+        TARGET_IDS.forEach(function (baseId) {
+            const elements = document.querySelectorAll('[id="' + baseId + '"]');
+
+            // No duplicate = nothing to fix.
+            if (elements.length <= 1) {
+                return;
+            }
+
+            // Keep the first occurrence unchanged.
+            elements.forEach(function (element, index) {
+                if (index === 0) {
+                    return;
+                }
+
+                element.id = baseId + '-duplicate-' + index;
+            });
+        });
+    }
+
+    function init() {
+        fixDuplicateNavIds();
+
+        // Watch for navigation/header elements added dynamically.
+        const observer = new MutationObserver(function (mutations) {
+            let shouldCheck = false;
+
+            mutations.forEach(function (mutation) {
+                if (mutation.addedNodes.length) {
+                    shouldCheck = true;
+                }
+            });
+
+            if (shouldCheck) {
+                fixDuplicateNavIds();
+            }
+        });
+
+        observer.observe(document.body, {
+            childList: true,
+            subtree: true
+        });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+})();
+</script>
+
+<script>
+    (function () {
+    'use strict';
+
+    function normalizeText(value) {
+        return (value || '')
+            .replace(/\s+/g, ' ')
+            .trim()
+            .toLowerCase();
+    }
+
+    function getVisibleText(container, image) {
+        if (!container) return '';
+
+        const clone = container.cloneNode(true);
+
+        // Remove images so their alt text does not affect textContent checks
+        clone.querySelectorAll('img').forEach(function (img) {
+            img.remove();
+        });
+
+        return normalizeText(clone.textContent);
+    }
+
+    function fixDuplicateImageAlt() {
+        document.querySelectorAll('img[alt]').forEach(function (img) {
+            const alt = normalizeText(img.getAttribute('alt'));
+
+            if (!alt) {
+                return;
+            }
+
+            /*
+             * Check the closest meaningful container first.
+             * This covers product links/cards without affecting
+             * unrelated images across the page.
+             */
+            const container =
+                img.closest('a') ||
+                img.closest('.product') ||
+                img.closest('.card') ||
+                img.closest('li');
+
+            if (!container) {
+                return;
+            }
+
+            const visibleText = getVisibleText(container, img);
+
+            if (!visibleText) {
+                return;
+            }
+
+            /*
+             * Only clear alt when the same text is already
+             * visibly provided by the surrounding component.
+             */
+            if (
+                visibleText === alt ||
+                visibleText.includes(alt)
+            ) {
+                // Save original alt for debugging/restoration
+                if (!img.hasAttribute('data-aoc-original-alt')) {
+                    img.setAttribute(
+                        'data-aoc-original-alt',
+                        img.getAttribute('alt')
+                    );
+                }
+
+                img.setAttribute('alt', '');
+            }
+        });
+    }
+
+    function init() {
+        fixDuplicateImageAlt();
+
+        const observer = new MutationObserver(function (mutations) {
+            let shouldRun = false;
+
+            mutations.forEach(function (mutation) {
+                if (mutation.addedNodes.length) {
+                    shouldRun = true;
+                }
+            });
+
+            if (shouldRun) {
+                fixDuplicateImageAlt();
+            }
+        });
+
+        observer.observe(document.body, {
+            childList: true,
+            subtree: true
+        });
+    }
+
+    if (document.readyState === 'loading') { 
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+})();
+</script>
+
+<script>
+    (function () {
+    'use strict';
+
+    const TARGET_IDS = [
+        'navPage-blog',
+        'ctg-lists'
+    ];
+
+    function updateLocalReferences(element, oldId, newId) {
+        const container =
+            element.closest('.card') ||
+            element.closest('.slick-slide') ||
+            element.closest('.navPages-item') ||
+            element.parentElement;
+
+        if (!container) return;
+
+        // aria-controls
+        container.querySelectorAll('[aria-controls]').forEach(function (el) {
+            const values = el.getAttribute('aria-controls').split(/\s+/);
+
+            if (values.includes(oldId)) {
+                el.setAttribute(
+                    'aria-controls',
+                    values.map(function (value) {
+                        return value === oldId ? newId : value;
+                    }).join(' ')
+                );
+            }
+        });
+
+        // aria-labelledby
+        container.querySelectorAll('[aria-labelledby]').forEach(function (el) {
+            const values = el.getAttribute('aria-labelledby').split(/\s+/);
+
+            if (values.includes(oldId)) {
+                el.setAttribute(
+                    'aria-labelledby',
+                    values.map(function (value) {
+                        return value === oldId ? newId : value;
+                    }).join(' ')
+                );
+            }
+        });
+
+        // label for=""
+        container.querySelectorAll('label[for="' + oldId + '"]').forEach(function (label) {
+            label.setAttribute('for', newId);
+        });
+
+        // href="#..."
+        container.querySelectorAll('a[href="#' + oldId + '"]').forEach(function (link) {
+            link.setAttribute('href', '#' + newId);
+        });
+    }
+
+    function fixDuplicateIds() {
+        TARGET_IDS.forEach(function (baseId) {
+            const elements = document.querySelectorAll('[id="' + baseId + '"]');
+
+            if (elements.length <= 1) {
+                return;
+            }
+
+            elements.forEach(function (element, index) {
+                // Preserve the first ID.
+                if (index === 0) {
+                    return;
+                }
+
+                const newId = baseId + '-aoc-' + (index + 1);
+
+                updateLocalReferences(element, baseId, newId);
+
+                element.id = newId;
+            });
+        });
+    }
+
+    function init() {
+        fixDuplicateIds();
+
+        let scheduled = false;
+
+        const observer = new MutationObserver(function (mutations) {
+            const hasAddedNodes = mutations.some(function (mutation) {
+                return mutation.addedNodes.length > 0;
+            });
+
+            if (!hasAddedNodes || scheduled) {
+                return;
+            }
+
+            scheduled = true;
+
+            requestAnimationFrame(function () {
+                scheduled = false;
+                fixDuplicateIds();
+            });
+        });
+
+        observer.observe(document.body, {
+            childList: true,
+            subtree: true
+        });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+})();
+</script>
+
+<script>
+    (function () {
+    'use strict';
+
+    function normalize(value) {
+        return (value || '')
+            .replace(/\s+/g, ' ')
+            .trim();
+    }
+
+    /**
+     * Fix Slick Previous / Next buttons.
+     *
+     * Before:
+     * Visible: Previous
+     * aria-label: Go to slide 5 of 5
+     *
+     * After:
+     * aria-label: Previous - Go to slide 5 of 5
+     */
+    function fixArrow(button) {
+        if (!button.matches('.slick-prev, .slick-next')) {
+            return;
+        }
+
+        const visibleLabel = button.classList.contains('slick-prev')
+            ? 'Previous'
+            : 'Next';
+
+        const currentLabel = normalize(button.getAttribute('aria-label'));
+
+        if (!currentLabel) {
+            button.setAttribute('aria-label', visibleLabel);
+            return;
+        }
+
+        // Already compliant.
+        if (
+            currentLabel.toLowerCase().includes(
+                visibleLabel.toLowerCase()
+            )
+        ) {
+            return;
+        }
+
+        button.setAttribute(
+            'aria-label',
+            visibleLabel + ' - ' + currentLabel
+        );
+
+        // Keep Slick tooltip text consistent if present. 
+        const tooltip = button.querySelector('[data-carousel-tooltip]');
+
+        if (tooltip) {
+            tooltip.setAttribute(
+                'aria-label',
+                visibleLabel + ' - ' + currentLabel
+            );
+        }
+    }
+
+    /**
+     * Fix hero Slick links when aria-label overrides
+     * meaningful visible text inside the link.
+     */
+    function fixSlideLink(link) {
+        if (
+            !link.matches(
+                'a.slick-slide[aria-label]'
+            )
+        ) {
+            return;
+        }
+
+        const visibleText = normalize(link.innerText);
+        const currentLabel = normalize(
+            link.getAttribute('aria-label')
+        );
+
+        /*
+         * If the slide has no visible text, keep its existing
+         * aria-label. We don't want to destroy a useful
+         * accessible name.
+         */
+        if (!visibleText) {
+            return;
+        }
+
+        // Accessible name already contains visible label.
+        if (
+            currentLabel
+                .toLowerCase()
+                .includes(visibleText.toLowerCase())
+        ) {
+            return;
+        }
+
+        /*
+         * Put the visible text first so voice-control software
+         * can match what the user sees.
+         */
+        link.setAttribute(
+            'aria-label',
+            visibleText + ' - ' + currentLabel
+        );
+    }
+
+    function fixElement(element) {
+        if (!(element instanceof Element)) {
+            return;
+        }
+
+        if (element.matches('.slick-prev, .slick-next')) {
+            fixArrow(element);
+        }
+
+        if (element.matches('a.slick-slide[aria-label]')) {
+            fixSlideLink(element);
+        }
+    }
+
+    function fixAll() {
+        document
+            .querySelectorAll('.slick-prev, .slick-next')
+            .forEach(fixArrow);
+
+        document
+            .querySelectorAll('a.slick-slide[aria-label]')
+            .forEach(fixSlideLink);
+    }
+
+    function init() {
+        fixAll();
+
+        let scheduled = false;
+
+        /*
+         * Slick changes aria-label dynamically whenever
+         * the carousel changes slides, so this must be
+         * monitored after initialization.
+         */
+        const observer = new MutationObserver(function (mutations) {
+            let needsUpdate = false;
+
+            mutations.forEach(function (mutation) {
+                if (
+                    mutation.type === 'attributes' &&
+                    mutation.attributeName === 'aria-label'
+                ) {
+                    needsUpdate = true;
+                }
+
+                if (
+                    mutation.type === 'childList' &&
+                    mutation.addedNodes.length
+                ) {
+                    needsUpdate = true;
+                }
+            });
+
+            if (!needsUpdate || scheduled) {
+                return;
+            }
+
+            scheduled = true;
+
+            requestAnimationFrame(function () {
+                scheduled = false;
+                fixAll();
+            });
+        });
+
+        observer.observe(document.body, {
+            subtree: true,
+            childList: true,
+            attributes: true,
+            attributeFilter: ['aria-label']
+        });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+})();
+</script>
+
+<script>
+    (function () {
+    'use strict';
+
+    function fixLandmarks() {
+
+        /**
+         * 1. Announcement Bar
+         *
+         * Visible informational content outside a landmark.
+         * Give it a named region.
+         */
+        document.querySelectorAll('.announcementBar').forEach(function (bar) {
+            if (!bar.hasAttribute('role')) {
+                bar.setAttribute('role', 'region');
+            }
+
+            if (
+                !bar.hasAttribute('aria-label') &&
+                !bar.hasAttribute('aria-labelledby')
+            ) {
+                bar.setAttribute('aria-label', 'Announcements');
+            }
+        });
+
+
+        /**
+         * 2. Inner Page Banner
+         *
+         * Contains the page H1.
+         * Ideally this would live inside <main> in the theme markup.
+         *
+         * For a script-only accessibility fix, give the existing
+         * container a named region tied to its H1.
+         */
+        document.querySelectorAll('.aoc-inner-banner').forEach(function (banner, index) {
+            const heading = banner.querySelector('h1');
+
+            if (!banner.hasAttribute('role')) {
+                banner.setAttribute('role', 'region');
+            }
+
+            if (heading) {
+                if (!heading.id) {
+                    heading.id = index === 0
+                        ? 'aoc-page-heading'
+                        : 'aoc-page-heading-' + (index + 1);
+                }
+
+                if (
+                    !banner.hasAttribute('aria-label') &&
+                    !banner.hasAttribute('aria-labelledby')
+                ) {
+                    banner.setAttribute('aria-labelledby', heading.id);
+                }
+            } else if (
+                !banner.hasAttribute('aria-label') &&
+                !banner.hasAttribute('aria-labelledby')
+            ) {
+                banner.setAttribute('aria-label', 'Page heading');
+            }
+        });
+
+
+        /**
+         * 3. Cookie Notice
+         *
+         * Dynamically generated content.
+         * Give the notice a named landmark without changing
+         * its functional behavior.
+         */
+        document.querySelectorAll('.css-ra9y5f').forEach(function (cookieNotice) {
+            if (!cookieNotice.hasAttribute('role')) {
+                cookieNotice.setAttribute('role', 'region');
+            }
+
+            if (
+                !cookieNotice.hasAttribute('aria-label') &&
+                !cookieNotice.hasAttribute('aria-labelledby')
+            ) {
+                cookieNotice.setAttribute('aria-label', 'Cookie notice');
+            }
+        });
+    }
+
+
+    function init() {
+        fixLandmarks();
+
+        let scheduled = false;
+
+        /**
+         * Cookie-management tools and some BigCommerce components
+         * may be inserted after the initial page load.
+         */
+        const observer = new MutationObserver(function (mutations) {
+            const hasAddedContent = mutations.some(function (mutation) {
+                return mutation.addedNodes.length > 0;
+            });
+
+            if (!hasAddedContent || scheduled) {
+                return;
+            }
+
+            scheduled = true;
+
+            requestAnimationFrame(function () {
+                scheduled = false;
+                fixLandmarks();
+            });
+        });
+
+        observer.observe(document.body, {
+            childList: true,
+            subtree: true
+        });
+    }
+
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+
+})();
+</script>
+
+<script>
+(function () {
+    'use strict';
+
+    const TARGETS = [
+        'ul.productGrid',
+        'ul.home-blog-section'
+    ];
+
+    function fixSlickListStructure() {
+        document.querySelectorAll(TARGETS.join(',')).forEach(function (list) {
+
+            /*
+             * Explicitly preserve list semantics.
+             *
+             * axe's native list-structure rule only runs against
+             * UL/OL elements without an explicit role.
+             */
+            if (!list.hasAttribute('role')) {
+                list.setAttribute('role', 'list');
+            }
+
+            /*
+             * Slick inserts these structural wrappers:
+             *
+             * UL
+             *   DIV.slick-list
+             *     DIV.slick-track
+             *       LI.slick-slide
+             *
+             * Make those implementation wrappers transparent
+             * to the accessibility tree.
+             */
+            list.querySelectorAll('.slick-list, .slick-track').forEach(function (wrapper) {
+                if (!wrapper.hasAttribute('role')) {
+                    wrapper.setAttribute('role', 'presentation');
+                }
+            });
+
+            /*
+             * Normally these are already <li> elements and
+             * therefore have native listitem semantics.
+             *
+             * If a theme happens to generate another element
+             * type for a slide, provide the correct ARIA role.
+             */
+            list.querySelectorAll('.slick-slide').forEach(function (slide) {
+                if (
+                    slide.tagName.toLowerCase() !== 'li' &&
+                    !slide.hasAttribute('role')
+                ) {
+                    slide.setAttribute('role', 'listitem');
+                }
+            });
+        });
+    }
+
+    function init() {
+        fixSlickListStructure();
+
+        let scheduled = false;
+
+        /*
+         * Slick may initialize/rebuild the carousel after
+         * the initial page load.
+         */
+        const observer = new MutationObserver(function (mutations) {
+            const relevantChange = mutations.some(function (mutation) {
+                return mutation.addedNodes.length > 0;
+            });
+
+            if (!relevantChange || scheduled) {
+                return;
+            }
+
+            scheduled = true;
+
+            requestAnimationFrame(function () {
+                scheduled = false;
+                fixSlickListStructure();
+            });
+        });
+
+        observer.observe(document.body, {
+            childList: true,
+            subtree: true
+        });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+
+})();
+</script>
+
+<script>
+    (function () {
+    'use strict';
+
+    const TARGET_LISTS = [
+        'ul.productGrid',
+        'ul.home-blog-section',
+        'section.productCarousel'
+    ];
+
+    function setSlickListRole(element, role) {
+        if (element.getAttribute('role') !== role) {
+            element.setAttribute('role', role);
+        }
+    }
+
+    function fixSlickListAccessibility() {
+        document.querySelectorAll(TARGET_LISTS.join(',')).forEach(function (originalList) {
+            const slickList = originalList.querySelector(':scope > .slick-list');
+
+            if (!slickList) {
+                return;
+            }
+
+            const slickTrack = slickList.querySelector(':scope > .slick-track');
+
+            if (!slickTrack) {
+                return;
+            }
+
+            /*
+             * IMPORTANT:
+             * The original UL is no longer the effective list because
+             * Slick inserted DIV wrappers between the UL and LI elements.
+             *
+             * Remove it from list semantics.
+             */
+            // A section may already be a named carousel region; retain it.
+            if (originalList.tagName === 'UL') {
+                setSlickListRole(originalList, 'presentation');
+            }
+
+            /*
+             * Slick's visual wrapper has no semantic purpose.
+             */
+            setSlickListRole(slickList, 'presentation');
+
+            const hasRows = Array.from(slickTrack.children).some(function (slide) {
+                return slide.querySelector(':scope > div > li');
+            });
+
+            // Flat slides belong to the track list. In row mode the original
+            // LI nodes belong to row lists inside Slick's existing panels.
+            setSlickListRole(slickTrack, hasRows ? 'presentation' : 'list');
+
+            /*
+             * Give every slide explicit listitem semantics.
+             */
+            Array.from(slickTrack.children).forEach(function (slide) {
+                const rowItems = slide.querySelectorAll(':scope > div > li');
+
+                if (rowItems.length) {
+                    // Preserve Slick's named/focusable tabpanel and its ARIA
+                    // relationships; an unnamed wrapper can remain a group.
+                    if (!slide.hasAttribute('role') || slide.getAttribute('role') === 'listitem' || slide.getAttribute('role') === 'presentation') {
+                        setSlickListRole(slide, 'group');
+                    }
+                    rowItems.forEach(function (item) {
+                        setSlickListRole(item.parentElement, 'list');
+                        setSlickListRole(item, 'listitem');
+                    });
+                } else if (slide.matches('.slick-slide')) {
+                    setSlickListRole(slide, 'listitem');
+                }
+            });
+        });
+    }
+
+    function init() {
+        fixSlickListAccessibility();
+
+        let scheduled = false;
+
+        const observer = new MutationObserver(function (mutations) {
+            const shouldUpdate = mutations.some(function (mutation) {
+                return mutation.addedNodes.length > 0 ||
+                    (mutation.type === 'attributes' && mutation.attributeName === 'role');
+            });
+
+            if (!shouldUpdate || scheduled) {
+                return;
+            }
+
+            scheduled = true;
+
+            requestAnimationFrame(function () {
+                scheduled = false;
+                fixSlickListAccessibility();
+            });
+        });
+
+        observer.observe(document.body, {
+            childList: true,
+            subtree: true,
+            attributes: true,
+            attributeFilter: ['role']
+        });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+})();
+</script>
+
+<script>
+    (function () {
+    'use strict';
+
+    function fixNavUserLandmark() {
+        document.querySelectorAll('nav.navUser').forEach(function (nav, index) {
+            // Preserve an existing accessible name if one already exists.
+            if (
+                nav.hasAttribute('aria-label') ||
+                nav.hasAttribute('aria-labelledby')
+            ) {
+                return;
+            }
+
+            nav.setAttribute(
+                'aria-label',
+                index === 0
+                    ? 'User navigation'
+                    : 'User navigation ' + (index + 1)
+            );
+        });
+    }
+
+    function init() {
+        fixNavUserLandmark();
+
+        const observer = new MutationObserver(function (mutations) {
+            const hasNewContent = mutations.some(function (mutation) {
+                return mutation.addedNodes.length > 0;
+            });
+
+            if (hasNewContent) {
+                fixNavUserLandmark();
+            }
+        });
+
+        observer.observe(document.body, {
+            childList: true,
+            subtree: true
+        });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+})();
+</script>
+
+<script>
+    (function () {
+    'use strict';
+
+    function formatSlug(href) {
+        if (!href) return '';
+
+        return href
+            .split('?')[0]
+            .split('#')[0]
+            .replace(/^\/|\/$/g, '')
+            .split('/')
+            .pop()
+            .replace(/[-_]+/g, ' ')
+            .replace(/\b\w/g, function (char) {
+                return char.toUpperCase();
+            })
+            .trim();
+    }
+
+    function getCardTitle(link) {
+        const container =
+            link.closest('.card') ||
+            link.closest('.product') ||
+            link.closest('.carousel-box') ||
+            link.parentElement;
+
+        if (!container) {
+            return '';
+        }
+
+        const title = container.querySelector(
+            [
+                '.card-title',
+                '.product-title',
+                '.productView-title',
+                'h2',
+                'h3',
+                'h4'
+            ].join(',')
+        );
+
+        return title
+            ? title.textContent.replace(/\s+/g, ' ').trim()
+            : '';
+    }
+
+    function fixEmptyLinks() {
+        document.querySelectorAll('a.abs-link').forEach(function (link) {
+
+            // Preserve an existing accessible name.
+            if (
+                link.hasAttribute('aria-label') ||
+                link.hasAttribute('aria-labelledby') ||
+                link.textContent.trim()
+            ) {
+                return;
+            }
+
+            let label = getCardTitle(link);
+
+            // Fallback only if no visible card title is available.
+            if (!label) {
+                label = formatSlug(link.getAttribute('href'));
+            }
+
+            if (!label) {
+                return;
+            }
+
+            link.setAttribute('aria-label', label);
+        });
+    }
+
+    function init() {
+        fixEmptyLinks();
+
+        let scheduled = false;
+
+        const observer = new MutationObserver(function (mutations) {
+            const hasNewContent = mutations.some(function (mutation) {
+                return mutation.addedNodes.length > 0;
+            });
+
+            if (!hasNewContent || scheduled) {
+                return;
+            }
+
+            scheduled = true;
+
+            requestAnimationFrame(function () {
+                scheduled = false;
+                fixEmptyLinks();
+            });
+        });
+
+        observer.observe(document.body, {
+            childList: true,
+            subtree: true
+        });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+})();
+</script> 
+
+<script>
+    (function () {
+    'use strict';
+
+    const inputSelector = '#nl_email';
+    const descriptionId = 'alertBox-message-text';
+
+    function updateNewsletterAria() {
+        const input = document.querySelector(inputSelector);
+
+        if (!input) {
+            return;
+        }
+
+        const description = document.getElementById(descriptionId);
+
+        if (description) {
+            // Validation/help message exists.
+            input.setAttribute('aria-describedby', descriptionId);
+        } else {
+            // Prevent broken ARIA reference.
+            if (
+                input.getAttribute('aria-describedby') === descriptionId
+            ) {
+                input.removeAttribute('aria-describedby');
+            }
+        }
+    }
+
+    function init() {
+        updateNewsletterAria();
+
+        let scheduled = false;
+
+        const observer = new MutationObserver(function () {
+            if (scheduled) {
+                return;
+            }
+
+            scheduled = true;
+
+            requestAnimationFrame(function () {
+                scheduled = false;
+                updateNewsletterAria();
+            });
+        });
+
+        observer.observe(document.body, {
+            childList: true,
+            subtree: true
+        });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+})();
+</script> 
+
+<script>
+    (function () {
+    'use strict';
+
+    const selectors = [
+        'a[data-collapsible="navPages-shop"]',
+        'a[data-collapsible="navPages-Instructions"]'
+    ];
+
+    function fixDropdownTriggers() {
+        document.querySelectorAll(selectors.join(',')).forEach(function (trigger) {
+
+            // These elements behave as controls, not navigation links.
+            trigger.setAttribute('role', 'button');
+
+            // Anchor without href is not naturally keyboard-focusable.
+            if (!trigger.hasAttribute('tabindex')) {
+                trigger.setAttribute('tabindex', '0');
+            }
+
+            // Support Space like a native button.
+            if (!trigger.dataset.aocKeyboardButton) {
+                trigger.addEventListener('keydown', function (event) {
+                    if (event.key === ' ') {
+                        event.preventDefault();
+                        trigger.click();
+                    }
+
+                    // Enter may already be handled by the browser/theme.
+                    // Trigger click only if needed.
+                    if (event.key === 'Enter') {
+                        event.preventDefault();
+                        trigger.click();
+                    }
+                });
+
+                trigger.dataset.aocKeyboardButton = 'true';
+            }
+        });
+    }
+
+    function init() {
+        fixDropdownTriggers();
+
+        const observer = new MutationObserver(function (mutations) {
+            const hasNewContent = mutations.some(function (mutation) {
+                return mutation.addedNodes.length > 0;
+            });
+
+            if (hasNewContent) {
+                fixDropdownTriggers();
+            }
+        });
+
+        observer.observe(document.body, {
+            childList: true,
+            subtree: true
+        });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+})();
+</script>
+
+<script>
+    (function () {
+    'use strict';
+
+    function fixSortSelectRole() {
+        const sortSelect = document.querySelector('select#sort');
+
+        if (!sortSelect) {
+            return;
+        }
+
+        if (sortSelect.getAttribute('role') === 'listbox') {
+            sortSelect.removeAttribute('role');
+        }
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', fixSortSelectRole);
+    } else {
+        fixSortSelectRole();
+    }
+})();
+</script>
+
+<script>
+    (function () {
+    'use strict';
+
+    function getProductName(button) {
+        const card =
+            button.closest('.card') ||
+            button.closest('.product') ||
+            button.parentElement;
+
+        if (!card) {
+            return '';
+        }
+
+        const title = card.querySelector(
+            '.card-title a, .card-title, .product-title, h3, h4'
+        );
+
+        return title
+            ? title.textContent.replace(/\s+/g, ' ').trim()
+            : '';
+    }
+
+    function fixQuickViewButtons() {
+        document.querySelectorAll(
+            'button.quickview.card-figcaption-button'
+        ).forEach(function (button) {
+
+            // Preserve an existing accessible name.
+            if (
+                button.hasAttribute('aria-label') ||
+                button.hasAttribute('aria-labelledby') ||
+                button.textContent.trim()
+            ) {
+                return;
+            }
+
+            const productName = getProductName(button);
+
+            if (productName) {
+                button.setAttribute(
+                    'aria-label',
+                    'Quick view ' + productName
+                );
+            } else {
+                button.setAttribute(
+                    'aria-label',
+                    'Quick view product'
+                );
+            }
+        });
+    }
+
+    function init() {
+        fixQuickViewButtons();
+
+        let scheduled = false;
+
+        const observer = new MutationObserver(function (mutations) {
+            const hasNewContent = mutations.some(function (mutation) {
+                return mutation.addedNodes.length > 0;
+            });
+
+            if (!hasNewContent || scheduled) {
+                return;
+            }
+
+            scheduled = true;
+
+            requestAnimationFrame(function () {
+                scheduled = false;
+                fixQuickViewButtons();
+            });
+        });
+
+        observer.observe(document.body, {
+            childList: true,
+            subtree: true
+        });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+})();
+</script>
+
+<script>
+    (function () {
+    'use strict';
+
+    function fixNavPagesLandmark() {
+        document.querySelectorAll('nav.navPages').forEach(function (nav, index) {
+
+            // Preserve an existing accessible name.
+            if (
+                nav.hasAttribute('aria-label') ||
+                nav.hasAttribute('aria-labelledby')
+            ) {
+                return;
+            }
+
+            nav.setAttribute(
+                'aria-label',
+                index === 0
+                    ? 'Primary navigation'
+                    : 'Primary navigation ' + (index + 1)
+            );
+        });
+    }
+
+    function init() {
+        fixNavPagesLandmark();
+
+        const observer = new MutationObserver(function (mutations) {
+            const hasNewContent = mutations.some(function (mutation) {
+                return mutation.addedNodes.length > 0;
+            });
+
+            if (hasNewContent) {
+                fixNavPagesLandmark();
+            }
+        });
+
+        observer.observe(document.body, {
+            childList: true,
+            subtree: true
+        });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+})();
+</script> 
+
+<script>
+    (function () {
+        'use strict';
+    
+        function fixLeftLeverContrast() {
+            document.querySelectorAll('strong').forEach(function (element) {
+                if (
+                    element.textContent.trim() === 'Left Lever' &&
+                    element.style.color !== 'rgb(47, 94, 232)'
+                ) {
+                    element.style.color = '#2f5ee8';
+                }
+            });
+        }
+    
+        function init() {
+            fixLeftLeverContrast();
+    
+            const observer = new MutationObserver(function () {
+                fixLeftLeverContrast();
+            });
+    
+            observer.observe(document.body, {
+                childList: true,
+                subtree: true
+            });
+        }
+    
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', init);
+        } else {
+            init();
+        }
+    })();
+</script> 
+
+<script>
+    (function () {
+        'use strict';
+    
+        function fixScopesGroupHeading() {
+            document.querySelectorAll('p.w-30').forEach(function (paragraph) {
+                const text = paragraph.textContent
+                    .replace(/\s+/g, ' ')
+                    .trim();
+    
+                if (text !== 'Scopes for Group 1 will fit:') {
+                    return;
+                }
+    
+                const heading = document.createElement('h2');
+    
+                // Preserve existing class/style attributes.
+                Array.from(paragraph.attributes).forEach(function (attribute) {
+                    heading.setAttribute(attribute.name, attribute.value);
+                });
+    
+                // Preserve the existing span/em content.
+                while (paragraph.firstChild) {
+                    heading.appendChild(paragraph.firstChild);
+                }
+    
+                paragraph.replaceWith(heading);
+            });
+        }
+    
+        if (document.readyState === 'loading') {
+            document.addEventListener(
+                'DOMContentLoaded',
+                fixScopesGroupHeading
+            );
+        } else {
+            fixScopesGroupHeading();
+        }
+    })();
+</script>
+
+<script>
+    (function () {
+        'use strict';
+    
+        function fixFacetedSearchToggle() {
+            document.querySelectorAll('a.facetedSearch-toggle').forEach(function (toggle) {
+                toggle.removeAttribute('aria-label');
+            });
+        }
+    
+        function init() {
+            fixFacetedSearchToggle();
+    
+            const observer = new MutationObserver(function (mutations) {
+                const hasNewContent = mutations.some(function (mutation) {
+                    return mutation.addedNodes.length > 0;
+                });
+    
+                if (hasNewContent) {
+                    fixFacetedSearchToggle();
+                }
+            });
+    
+            observer.observe(document.body, {
+                childList: true,
+                subtree: true
+            });
+        }
+    
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', init);
+        } else {
+            init();
+        }
+    })();
+</script>
+
+<script>
+    (function () {
+        'use strict';
+    
+        function fixContrastIssues() {
+            document.querySelectorAll('strong, span').forEach(function (element) {
+                const text = element.textContent
+                    .replace(/\s+/g, ' ')
+                    .trim();
+    
+                if (
+                    text === 'Left Lever' ||
+                    text === 'right-handed shooters/firearms'
+                ) {
+                    element.style.color = '#2f5ee8';
+                }
+            });
+        }
+    
+        function init() {
+            fixContrastIssues();
+    
+            const observer = new MutationObserver(function () {
+                fixContrastIssues();
+            });
+    
+            observer.observe(document.body, {
+                childList: true,
+                subtree: true
+            });
+        }
+    
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', init);
+        } else {
+            init();
+        }
+    })();
+</script>
+
+<script>
+    (function () {
+        'use strict';
+    
+        const SELECTOR = '.facetedSearch-toggle';
+    
+        function fixFacetedSearchLabel() {
+            document.querySelectorAll(SELECTOR).forEach(function (toggle) {
+                const visibleText = toggle.innerText
+                    .replace(/\s+/g, ' ')
+                    .trim();
+    
+                if (!visibleText) {
+                    return;
+                }
+    
+                if (toggle.getAttribute('aria-label') !== visibleText) {
+                    toggle.setAttribute('aria-label', visibleText);
+                }
+            });
+        }
+    
+        function init() {
+            fixFacetedSearchLabel();
+    
+            let scheduled = false;
+    
+            const observer = new MutationObserver(function () {
+                if (scheduled) {
+                    return;
+                }
+    
+                scheduled = true;
+    
+                requestAnimationFrame(function () {
+                    scheduled = false;
+                    fixFacetedSearchLabel();
+                });
+            });
+    
+            observer.observe(document.body, {
+                childList: true,
+                subtree: true,
+                characterData: true,
+                attributes: true,
+                attributeFilter: ['aria-label', 'aria-expanded']
+            });
+        }
+    
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', init);
+        } else {
+            init();
+        }
+    })();
+</script> 
+
+<script>
+    (function () {
+        'use strict';
+    
+        function fixFacetedSearchContrast() {
+            document.querySelectorAll('.facetedSearch-toggle-text').forEach(function (element) {
+                element.style.color = '#666666';
+            });
+        }
+    
+        function init() {
+            fixFacetedSearchContrast();
+    
+            const observer = new MutationObserver(function () {
+                fixFacetedSearchContrast();
+            });
+    
+            observer.observe(document.body, {
+                childList: true,
+                subtree: true
+            });
+        }
+    
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', init);
+        } else {
+            init();
+        }
+    })();
+</script>
+
+<script>
+(function () {
+    function fixEmptyCartHeading() {
+        const heading = document.querySelector('.page-content > h3[tabindex="0"]');
+
+        if (!heading) return;
+
+        heading.removeAttribute('tabindex');
+    }
+
+    fixEmptyCartHeading();
+
+    const observer = new MutationObserver(fixEmptyCartHeading);
+
+    observer.observe(document.body, {
+        childList: true,
+        subtree: true
+    });
+})();
+</script>
+
+<script>
+(function () {
+    function fixEmptyCartHeading() {
+        const heading = document.querySelector('.page-content > h3');
+
+        if (!heading) return;
+
+        if (heading.textContent.trim() !== 'Your cart is empty') return;
+
+        const replacement = document.createElement('h2');
+
+        // Copy attributes except tabindex
+        Array.from(heading.attributes).forEach(function (attr) {
+            if (attr.name !== 'tabindex') {
+                replacement.setAttribute(attr.name, attr.value);
+            }
+        });
+
+        replacement.innerHTML = heading.innerHTML;
+
+        heading.replaceWith(replacement);
+    }
+
+    fixEmptyCartHeading();
+
+    const observer = new MutationObserver(fixEmptyCartHeading);
+
+    observer.observe(document.body, {
+        childList: true,
+        subtree: true
+    });
+})();
+</script> 
+
+<script>
+(function () {
+    'use strict';
+
+    function fixSkuDefinitionList() {
+        const skuLabel = document.querySelector(
+            'dt.productView-info-name.sku-label'
+        );
+
+        if (!skuLabel) {
+            return;
+        }
+
+        // Already valid — do nothing.
+        if (skuLabel.closest('dl')) {
+            return;
+        }
+
+        const skuValue = skuLabel.nextElementSibling;
+
+        // Only continue when the expected SKU <dd> immediately follows.
+        if (
+            !skuValue ||
+            skuValue.tagName.toLowerCase() !== 'dd' ||
+            !skuValue.matches('.productView-info-value[data-product-sku]')
+        ) {
+            return;
+        }
+
+        // Prevent duplicate fixes.
+        if (
+            skuLabel.parentElement &&
+            skuLabel.parentElement.matches('[data-aoc-sku-dl-fix]')
+        ) {
+            return;
+        }
+
+        const dl = document.createElement('dl');
+        dl.setAttribute('data-aoc-sku-dl-fix', '');
+
+        // Keep the wrapper visually neutral.
+        dl.style.margin = '0';
+        dl.style.padding = '0';
+
+        skuLabel.parentNode.insertBefore(dl, skuLabel);
+
+        // Move the existing elements instead of recreating them.
+        // This preserves classes, attributes, SKU values, and existing JS references.
+        dl.appendChild(skuLabel);
+        dl.appendChild(skuValue);
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', fixSkuDefinitionList, {
+            once: true
+        });
+    } else {
+        fixSkuDefinitionList();
+    }
+})();
+</script>
+
+<script>
+(function () {
+    'use strict';
+
+    function fixDuplicateRelatedProductsIds() {
+        const elements = document.querySelectorAll('#related-products');
+
+        // Nothing to fix if the ID is unique.
+        if (elements.length <= 1) {
+            return;
+        }
+
+        // Keep the first occurrence unchanged.
+        // Only rename duplicate occurrences.
+        for (let i = 1; i < elements.length; i++) {
+            const element = elements[i];
+
+            // Prevent changing an element more than once.
+            if (element.hasAttribute('data-aoc-original-related-products-id')) {
+                continue;
+            }
+
+            element.setAttribute(
+                'data-aoc-original-related-products-id',
+                'related-products'
+            );
+
+            element.id = 'related-products-' + (i + 1);
+        }
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener(
+            'DOMContentLoaded',
+            fixDuplicateRelatedProductsIds,
+            { once: true }
+        );
+    } else {
+        fixDuplicateRelatedProductsIds();
+    }
+})(); 
+</script>
+
+<script>
+(function () {
+    'use strict';
+
+    function fixVerifiedReviewImageAlt() {
+        const images = document.querySelectorAll(
+            '.productReview-author img[src*="verified-user"]'
+        );
+
+        if (!images.length) {
+            return;
+        }
+
+        images.forEach(function (img) {
+            if (img.hasAttribute('alt')) {
+                return;
+            }
+
+            img.setAttribute('alt', 'Verified buyer');
+            img.setAttribute('data-aoc-alt-fix', '');
+        });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener(
+            'DOMContentLoaded',
+            fixVerifiedReviewImageAlt,
+            { once: true }
+        );
+    } else {
+        fixVerifiedReviewImageAlt();
+    }
+})();
+</script>
+
+<script>
+(function () {
+    'use strict';
+
+    function fixProductDescriptionHeading() {
+        const headings = document.querySelectorAll(
+            '.productView-description > h4.toggle-title'
+        );
+
+        headings.forEach(function (heading) {
+            // Avoid touching an already-correct element.
+            if (heading.tagName !== 'H4') {
+                return;
+            }
+
+            const replacement = document.createElement('h3');
+
+            // Preserve every existing attribute except aria-level.
+            Array.from(heading.attributes).forEach(function (attr) {
+                if (attr.name !== 'aria-level') {
+                    replacement.setAttribute(attr.name, attr.value);
+                }
+            });
+
+            replacement.setAttribute('data-aoc-heading-fix', '');
+
+            // Preserve the existing contents exactly.
+            while (heading.firstChild) {
+                replacement.appendChild(heading.firstChild);
+            }
+
+            heading.parentNode.replaceChild(replacement, heading);
+        });
+    }
+
+    // Initial fix.
+    if (document.readyState === 'loading') {
+        document.addEventListener(
+            'DOMContentLoaded',
+            fixProductDescriptionHeading,
+            { once: true }
+        );
+    } else {
+        fixProductDescriptionHeading();
+    }
+
+    // BigCommerce/theme components may be inserted dynamically.
+    const observer = new MutationObserver(function () {
+        fixProductDescriptionHeading();
+    });
+
+    observer.observe(document.body, {
+        childList: true,
+        subtree: true
+    });
+})();
+</script>
+
+<script>
+(function () {
+    'use strict';
+
+    function fixProductDescriptionHeading() {
+        const headings = document.querySelectorAll(
+            '.productView-description > h4.toggle-title, ' +
+            '.productView-description > h3.toggle-title[data-aoc-heading-fix]'
+        );
+
+        headings.forEach(function (heading) {
+
+            // Already fixed correctly.
+            if (
+                heading.tagName === 'H2' &&
+                heading.hasAttribute('data-aoc-heading-fix')
+            ) {
+                return;
+            }
+
+            const replacement = document.createElement('h2');
+
+            // Preserve existing attributes.
+            Array.from(heading.attributes).forEach(function (attr) {
+                if (
+                    attr.name !== 'aria-level' &&
+                    attr.name !== 'data-aoc-heading-fix'
+                ) {
+                    replacement.setAttribute(attr.name, attr.value);
+                }
+            });
+
+            replacement.setAttribute('data-aoc-heading-fix', '');
+
+            // Preserve existing contents exactly.
+            while (heading.firstChild) {
+                replacement.appendChild(heading.firstChild);
+            }
+
+            heading.parentNode.replaceChild(replacement, heading);
+        });
+    }
+
+    function init() {
+        fixProductDescriptionHeading();
+
+        // Watch for BigCommerce/theme re-rendering.
+        const observer = new MutationObserver(function (mutations) {
+            let needsCheck = false;
+
+            mutations.forEach(function (mutation) {
+                if (mutation.addedNodes.length) {
+                    needsCheck = true;
+                }
+            });
+
+            if (needsCheck) {
+                fixProductDescriptionHeading();
+            }
+        });
+
+        observer.observe(document.body, {
+            childList: true,
+            subtree: true
+        });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init, {
+            once: true
+        });
+    } else {
+        init();
+    }
+})();
+</script>
+
+<script>
+(function () {
+    'use strict';
+
+    const SELECTOR = '.productView-description h4.toggle-title';
+
+    function replaceHeading(heading) {
+        if (!heading || heading.tagName !== 'H4') {
+            return;
+        }
+
+        const replacement = document.createElement('h2');
+
+        // Preserve all existing attributes.
+        Array.from(heading.attributes).forEach(function (attr) {
+            if (attr.name !== 'aria-level') {
+                replacement.setAttribute(attr.name, attr.value);
+            }
+        });
+
+        replacement.setAttribute('data-aoc-heading-fix', '');
+
+        // Preserve all existing contents.
+        while (heading.firstChild) {
+            replacement.appendChild(heading.firstChild);
+        }
+
+        heading.parentNode.replaceChild(replacement, heading);
+    }
+
+    function fixHeadings(root) {
+        root = root || document;
+
+        // Handle root itself if applicable.
+        if (
+            root.nodeType === 1 &&
+            root.matches &&
+            root.matches(SELECTOR)
+        ) {
+            replaceHeading(root);
+        }
+
+        // Handle matching descendants.
+        if (root.querySelectorAll) {
+            root.querySelectorAll(SELECTOR).forEach(replaceHeading);
+        }
+    }
+
+    function init() {
+        fixHeadings(document);
+
+        const observer = new MutationObserver(function (mutations) {
+            mutations.forEach(function (mutation) {
+                mutation.addedNodes.forEach(function (node) {
+                    if (node.nodeType === 1) {
+                        fixHeadings(node);
+                    }
+                });
+            });
+        });
+
+        observer.observe(document.body, {
+            childList: true,
+            subtree: true
+        });
+
+        // Extra checks for components rendered after initial page load.
+        [500, 1500, 3000, 5000].forEach(function (delay) {
+            setTimeout(function () {
+                fixHeadings(document);
+            }, delay);
+        });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init, {
+            once: true
+        });
+    } else {
+        init();
+    }
+})();
+</script>
+
+<script>
+(function () {
+    'use strict';
+
+    function replaceWithH2(heading) {
+        if (!heading || heading.tagName === 'H2') {
+            return;
+        }
+
+        const replacement = document.createElement('h2');
+
+        Array.from(heading.attributes).forEach(function (attr) {
+            if (attr.name !== 'aria-level') {
+                replacement.setAttribute(attr.name, attr.value);
+            }
+        });
+
+        replacement.setAttribute('data-aoc-heading-fix', '');
+
+        while (heading.firstChild) {
+            replacement.appendChild(heading.firstChild);
+        }
+
+        heading.parentNode.replaceChild(replacement, heading);
+    }
+
+    function fixProductHeadings(root) {
+        root = root || document;
+
+        const selectors = [
+            '.productView-description h4.toggle-title',
+            '.productView-description h3.toggle-title',
+            '.productView-reviews h4.toggle-title',
+            'h4.toggle-title'
+        ];
+
+        selectors.forEach(function (selector) {
+            root.querySelectorAll(selector).forEach(function (heading) {
+                const text = heading.textContent
+                    .replace(/\s+/g, ' ')
+                    .trim()
+                    .toLowerCase();
+
+                if (
+                    text.startsWith('description') ||
+                    text.startsWith('reviews')
+                ) {
+                    replaceWithH2(heading);
+                }
+            });
+        });
+    }
+
+    function init() {
+        fixProductHeadings(document);
+
+        const observer = new MutationObserver(function (mutations) {
+            mutations.forEach(function (mutation) {
+                mutation.addedNodes.forEach(function (node) {
+                    if (
+                        node.nodeType === 1 &&
+                        node.querySelectorAll
+                    ) {
+                        fixProductHeadings(node);
+                    }
+                });
+            });
+        });
+
+        observer.observe(document.body, {
+            childList: true,
+            subtree: true
+        });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init, {
+            once: true
+        });
+    } else {
+        init();
+    }
+})(); 
+</script>
+
+<script>
+    (function () {
+    function fixHeadingHierarchy() {
+        if (!window.location.pathname.replace(/\/$/, '').endsWith('/pages/about-us')) {
+            return;
+        }
+
+        const headings = document.querySelectorAll('h5');
+
+        headings.forEach((heading) => {
+            if (heading.textContent.trim().toUpperCase() !== 'WE PRODUCE:') {
+                return;
+            }
+
+            const newHeading = document.createElement('h3');
+
+            // Preserve existing attributes and classes
+            Array.from(heading.attributes).forEach((attr) => {
+                newHeading.setAttribute(attr.name, attr.value);
+            });
+
+            // Preserve existing text and child elements
+            while (heading.firstChild) {
+                newHeading.appendChild(heading.firstChild);
+            }
+
+            heading.replaceWith(newHeading);
+        });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', fixHeadingHierarchy);
+    } else {
+        fixHeadingHierarchy();
+    }
+})();
+</script> 
+
+<script>
+    (function () {
+    'use strict';
+
+    function fixAboutUsLandmarks() {
+        const path = window.location.pathname.replace(/\/$/, '');
+
+        if (path !== '/pages/about-us') return;
+
+        const banner = document.querySelector('.aboutus-banner');
+        const body = document.querySelector('.body-bg-color');
+
+        if (!banner || !body) return;
+
+        // Avoid changing an existing main landmark.
+        const hasMain = (element) =>
+            Boolean(element.closest('main, [role="main"]'));
+
+        if (hasMain(banner) && hasMain(body)) return;
+
+        // Avoid creating nested or duplicate main landmarks.
+        if (document.querySelector('main, [role="main"]')) {
+            console.warn(
+                'AOC ADA: Existing main landmark found. Review page structure.'
+            );
+            return;
+        }
+
+        // Only wrap adjacent elements with the same parent.
+        if (
+            banner.parentElement !== body.parentElement ||
+            banner.nextElementSibling !== body
+        ) {
+            console.warn(
+                'AOC ADA: Elements are not adjacent siblings. Review required.'
+            );
+            return;
+        }
+
+        const main = document.createElement('main');
+        main.id = 'aoc-about-us-main';
+
+        banner.parentNode.insertBefore(main, banner);
+
+        main.appendChild(banner);
+        main.appendChild(body);
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener(
+            'DOMContentLoaded',
+            fixAboutUsLandmarks,
+            { once: true }
+        );
+    } else {
+        fixAboutUsLandmarks();
+    }
+})();
+</script> 
+
+<script>
+    (function () {
+    'use strict';
+
+    function fixAboutUsLandmarks() {
+        const path = window.location.pathname.replace(/\/$/, '');
+
+        if (path !== '/pages/about-us') return;
+
+        const main = document.querySelector('main.body.main-body-margin');
+        const banner = document.querySelector('.aboutus-banner');
+        const bodyBg = document.querySelector('.body-bg-color');
+
+        if (!main || !banner || !bodyBg) {
+            console.warn('AOC ADA: Required elements not found.');
+            return;
+        }
+
+        // Confirm the expected structure before moving elements.
+        if (
+            main.parentElement !== document.body ||
+            banner.parentElement !== document.body ||
+            bodyBg.parentElement !== document.body ||
+            banner.nextElementSibling !== main ||
+            main.nextElementSibling !== bodyBg
+        ) {
+            console.warn('AOC ADA: Unexpected DOM structure. No changes made.');
+            return;
+        }
+
+        // Move the About Us banner to the beginning of MAIN.
+        main.insertBefore(banner, main.firstChild);
+
+        // Move the additional page content to the end of MAIN.
+        main.appendChild(bodyBg);
+
+        // Remove ARIA workarounds added by the earlier scripts,
+        // if they have these exact known labels.
+        [
+            [banner, 'About Us page heading'],
+            [bodyBg, 'About Us page content']
+        ].forEach(([element, label]) => {
+            if (
+                element.getAttribute('role') === 'region' &&
+                element.getAttribute('aria-label') === label
+            ) {
+                element.removeAttribute('role');
+                element.removeAttribute('aria-label');
+            }
+        });
+
+        console.log('AOC ADA: About Us landmarks updated successfully.');
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener(
+            'DOMContentLoaded',
+            fixAboutUsLandmarks,
+            { once: true }
+        );
+    } else {
+        fixAboutUsLandmarks();
+    }
+})();
+</script> 
